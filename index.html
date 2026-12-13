@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World Through Our Eyes</title>
+<meta name="description" content="Spin the globe, tap a country and vote: discrimination, friendliest people, best food and more. New results every month, in 23 languages.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="World Through Our Eyes">
+<meta property="og:description" content="Spin the globe, tap a country and vote. New results every month, in 23 languages.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23163060' stroke='%234da3ff' stroke-width='2'/%3E%3Ccircle cx='12' cy='12' r='4' fill='%23ff4d5e'/%3E%3Ccircle cx='21' cy='19' r='3' fill='%23ff7ac8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700&family=Inter:wght@400;600&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070b16;--panel:#0f1626;--line:#22304a;--ink:#eef2fa;--mute:#93a0b8;--red:#ff4d5e;--blue:#4da3ff;--sea:#0c1a33;--land:#33415c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Padauk,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Padauk,sans-serif;line-height:1.1;margin:0}
+button,select{font:inherit;color:inherit}
+button:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
+.brand{margin:0 0 4px;font:700 13px/1.2 "Inter Tight",sans-serif;color:#ffd166;letter-spacing:.02em}
+header h1{font-size:clamp(22px,4vw,34px)}
+header p{margin:2px 0 0;color:var(--mute);font-size:14px}
+#lang{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:44px;font-size:16px;cursor:pointer;flex:none;max-width:44vw}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.chips button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer}
+#tops{display:grid;gap:10px}
+.trow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
+.tl{font-size:13px;color:var(--mute);padding-top:12px;min-width:3.5em}
+.tw{display:flex;flex-wrap:wrap;gap:8px}
+.tw button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:600;font-size:15px}
+.tw button.neg{border-color:#ff4d5e55}.tw button.pos{border-color:#ff7ac855}
+.tw button.neg[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.tw button.pos[aria-pressed=true]{background:#ff7ac8;border-color:#ff7ac8;color:#1a0610}
+#subWrap{margin-top:10px}
+#auth{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+#auth button,#auth input{min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:15px;padding:0 14px}
+#auth button{cursor:pointer;font-weight:600}
+#auth .gbtn{background:#fff;color:#1f1f1f;border-color:#fff}
+#auth input{flex:1 1 12em;font-size:16px;border-radius:12px}
+#auth p{margin:0;font-size:14px;color:var(--mute);flex:1 1 100%}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin:12px 0 0}
+#part{margin:14px 0 0;font-size:15px;font-weight:600;color:#ffd166}
+#period{margin:0;font-size:14px;color:var(--mute);flex:1 1 14em}
+#bell{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:14px;font-weight:600}
+#bell[aria-pressed=true]{background:#ffd166;color:#1a1400;border-color:#ffd166}
+#banner{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 14px;border-radius:12px;background:#ffd166;color:#1a1400;font-weight:600}
+#banner[hidden]{display:none}#banner span{flex:1}
+#bannerX{width:44px;height:44px;border-radius:50%;border:0;background:#0001;cursor:pointer;color:inherit;font-size:16px}
+.sl{margin:0 0 6px;font-size:13px;color:var(--mute)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+</style>
+<div class="wrap">
+<header>
+ <div><p class="brand">World Through Our Eyes</p><h1 id="htitle">Where is discrimination worst?</h1><p data-t="sub">Community votes, this month. Drag to spin, pinch or scroll to zoom.</p></div>
+ <select id="lang" aria-label="Language"></select>
+</header>
+<div id="tops" role="group"></div>
+<p id="part"></p>
+<div class="bar"><p id="period"></p><button type="button" id="bell" aria-pressed="false"></button></div>
+<div id="banner" hidden><span id="bannerT"></span><button type="button" id="bannerX" aria-label="Close">✕</button></div>
+<div id="auth"></div>
+<div id="subWrap"><p class="sl" id="subL"></p><div class="chips" id="chips" role="group"></div></div>
+</div>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:center;padding:12px 0 28px}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+#globeBox{position:relative;aspect-ratio:1;max-height:72vh;margin:0 auto;width:100%}
+#globe{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#globe:active{cursor:grabbing}
+#globe path.c{stroke:#0a1020;stroke-width:.5;transition:fill .4s}
+#globe path.c:hover{stroke:#fff;stroke-width:1.2}
+#tip{position:absolute;pointer-events:none;background:#000c;border:1px solid var(--line);padding:6px 10px;border-radius:8px;font-size:13px;display:none;white-space:nowrap}
+.zb{position:absolute;left:8px;bottom:8px;display:flex;flex-direction:column;gap:8px}
+.zb button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#0f1626e6;font-size:22px;cursor:pointer}
+#gmsg{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);text-align:center;padding:20px}
+.cards{display:grid;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.card small{color:var(--mute);font-size:13px;display:block}
+.card h2{font-size:clamp(28px,4.5vw,44px);margin:6px 0 4px}
+.card .n{font-size:14px;color:var(--mute)}
+.card.w h2{color:var(--red)}.card.b h2{color:var(--blue)}
+.info{border-color:#3a4c70}
+.info .hd{display:flex;align-items:center;gap:12px}
+.info .fl{font-size:44px;line-height:1}
+.info h3{font-size:26px;flex:1}
+#infoX{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:18px}
+.hint{margin:0;padding:12px 16px;border:1px dashed var(--line);border-radius:12px;color:var(--ink);font-weight:600}
+.info li.g{display:block}
+.info .gl{display:flex;justify-content:space-between;gap:10px}
+.vb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 4px}
+.vb button,.big{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px;font-weight:600;padding:0 8px}
+.vb button.w{color:var(--red);border-color:#ff4d5e66}.vb button.b{color:var(--blue);border-color:#4da3ff66}
+.vb button[aria-pressed=true].w{background:var(--red);color:#fff}.vb button[aria-pressed=true].b{background:var(--blue);color:#fff}
+.vb button:disabled,.big:disabled{opacity:.45;cursor:default}.vb button[aria-pressed=true]:disabled{opacity:1}
+.big.on{background:transparent;color:var(--tc,#ff7ac8);border:2px solid var(--tc,#ff7ac8)}
+.big{width:100%;margin-top:12px;background:var(--tc,#ff7ac8);color:var(--tci,#1a0610);border:0;font-size:16px}
+.stat{font-size:40px;font-weight:700;font-family:"Inter Tight",sans-serif;color:var(--tc,#ff7ac8);margin:10px 0 0;line-height:1}
+.msg{margin:10px 0 0;font-size:14px;color:var(--mute)}
+.info h4{margin:14px 0 6px;font-size:13px;color:var(--mute);font-weight:600}
+.info ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:15px}
+.info li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:4px 0}
+.info .r{color:var(--red)}.info .bl{color:var(--blue)}.info .pk{color:#ff7ac8}
+#globe path.c.on{stroke:#fff;stroke-width:2}
+.legend{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
+.legend i{flex:1;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--blue),var(--land),var(--red))}
+#note{font-size:14px;color:var(--mute);margin:0}
+</style>
+<div class="wrap stage">
+ <div id="globeBox"><svg id="globe"></svg><div id="tip"></div><div class="zb"><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zout" type="button" aria-label="Zoom out">−</button><button id="zreset" type="button" aria-label="Reset zoom">⟲</button></div><div id="gmsg">Loading the globe…</div></div>
+ <div class="cards">
+  <p class="hint" id="hint" data-t="tapHint"></p>
+  <div class="card info" id="info" hidden></div>
+  <div class="card w"><small id="wLabel"></small><h2 id="wName">—</h2><div class="n" id="wN"></div></div>
+  <div class="card b"><small id="bLabel"></small><h2 id="bName">—</h2><div class="n" id="bN"></div></div>
+  <div class="legend" id="legend"><span data-t="least">Least</span><i></i><span data-t="most">Most</span></div>
+  <p id="note"></p>
+ </div>
+</div>
+
+<style>
+.vote{background:var(--panel);border-top:1px solid var(--line);padding:32px 0 40px}
+.vote h2{font-size:clamp(24px,3.5vw,32px)}
+.vote .lead{color:var(--mute);margin:6px 0 20px;max-width:70ch}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:10em minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+@media(max-width:640px){.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row b{grid-column:1/-1}}
+.row select{width:100%;min-height:44px;font-size:16px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 10px}
+.row select.f{border-left:4px solid #ff7ac8;grid-column:span 2}
+@media(max-width:640px){.row select.f{grid-column:1/-1}}
+.row select.w{border-left:4px solid var(--red)}.row select.b{border-left:4px solid var(--blue)}
+.act{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:18px}
+#send{min-height:48px;padding:0 28px;border-radius:999px;border:0;background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+#send:disabled{opacity:.45;cursor:default}
+#status{color:var(--mute);font-size:15px}
+.flinks{margin:16px 0 0;display:flex;gap:16px;flex-wrap:wrap}.flinks a{color:var(--ink)}
+.priv{margin-top:16px;color:var(--mute);font-size:14px}.priv summary{cursor:pointer;color:var(--ink);min-height:44px;display:flex;align-items:center}.priv h3{font-size:15px;color:var(--ink);margin:14px 0 4px}
+footer{padding:24px 0 40px;color:var(--mute);font-size:13px}
+</style>
+<section class="vote">
+ <div class="wrap"><h2 data-t="tapHint">Tap a country on the globe to vote.</h2><p class="lead" data-t="pctNote"></p></div>
+</section>
+<style>
+.share{padding:28px 0 8px}
+.share h2{font-size:22px;margin:0 0 12px}
+.sl2{display:flex;flex-wrap:wrap;gap:8px}
+.sl2 a,.sl2 button{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;cursor:pointer}
+#url{margin:10px 0 0;font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+</style>
+<section class="share"><div class="wrap"><h2 id="shareH">Share</h2><div class="sl2" id="shareL"></div><p id="url"></p></div></section>
+<div class="wrap"><p class="flinks"><a id="supportL" href="#" target="_blank" rel="noopener" hidden></a> <a href="#privacy">Privacy</a></p><details id="privacy" class="priv"><summary>Privacy policy</summary><h3>What we collect</h3>
+<p>When you sign in with Google or an email link, Firebase Authentication (Google) stores your email address and an account ID. When you vote, we store which country you chose for which topic and month, linked to your account ID. We also record that your account visited in a given month, so we can show percentages.</p>
+<h3>What is public</h3>
+<p>Only totals are public: how many people chose each country, how many people voted, and how many signed in each month. Your email and your individual votes are never shown to other visitors.</p>
+<h3>What we don't do</h3>
+<p>We don't sell your data. We don't show your name. Language and notification choices are saved only in your own browser.</p>
+<h3>Deleting your data</h3>
+<p>You can remove any vote for the current month by tapping it again. To delete your account and all your votes, contact us at <b>YOUR-EMAIL@example.com</b>.</p>
+<h3>Third parties</h3>
+<p>This site uses Google Firebase for sign-in, storage and hosting. If ads or affiliate links are added later, this page will be updated to say so.</p>
+<hr>
+<h3>ကိုယ်ရေးအချက်အလက် မူဝါဒ</h3>
+<p>Google သို့မဟုတ် email link နဲ့ ဝင်ရင် သင့် email နဲ့ account ID ကို Firebase (Google) က သိမ်းပါတယ်။ မဲပေးရင် ဘယ်လ၊ ဘယ်ခေါင်းစဉ်မှာ ဘယ်နိုင်ငံကို ရွေးလဲဆိုတာကို သိမ်းပါတယ်။ အများမြင်ရတာက စုစုပေါင်း အရေအတွက်ပဲ ဖြစ်ပြီး သင့် email နဲ့ သင့်မဲကို တခြားသူ မမြင်ရပါ။ ဒေတာ မရောင်းပါ။ Account နဲ့ မဲအားလုံး ဖျက်ချင်ရင် <b>YOUR-EMAIL@example.com</b> ကို ဆက်သွယ်ပါ။</p>
+</details><footer data-t="foot">Results show what voters think, not official statistics. Counts reset on the 1st of each month.</footer></div>
+
+<style>
+#rail{position:fixed;right:0;top:18vh;height:64vh;width:32px;z-index:30;touch-action:none;cursor:pointer}
+#rail::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:4px;margin-left:-2px;border-radius:2px;background:#ffffff26}
+#thumb{position:absolute;left:50%;width:12px;margin-left:-6px;height:56px;border-radius:6px;background:var(--ink);opacity:.75;box-shadow:0 0 0 3px #070b16}
+#rail.on #thumb{opacity:1}
+#rail[hidden]{display:none}
+@media(max-width:820px){.wrap{padding-right:34px}}
+</style>
+<div id="rail" aria-hidden="true"><i id="thumb"></i></div>
+<script>
+{
+const rail=document.getElementById("rail"),th=document.getElementById("thumb"),de=document.documentElement;
+const max=()=>de.scrollHeight-innerHeight;
+function upd(){const m=max();rail.hidden=m<40;const f=m>0?Math.min(1,Math.max(0,scrollY/m)):0;th.style.top=(f*(rail.clientHeight-th.offsetHeight))+"px"}
+function go(y){const r=rail.getBoundingClientRect(),h=th.offsetHeight;const f=Math.min(1,Math.max(0,(y-r.top-h/2)/(r.height-h)));scrollTo(0,f*max());upd()}
+let drag=false;
+rail.addEventListener("pointerdown",e=>{drag=true;rail.classList.add("on");try{rail.setPointerCapture(e.pointerId)}catch(_){};go(e.clientY);e.preventDefault()});
+rail.addEventListener("pointermove",e=>{if(drag)go(e.clientY)});
+const end=()=>{drag=false;rail.classList.remove("on")};
+rail.addEventListener("pointerup",end);rail.addEventListener("pointercancel",end);
+addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);
+const rs=new ResizeObserver(upd);rs.observe(document.body);upd();
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, sendSignInLinkToEmail, isSignInWithEmailLink, signInWithEmailLink, signOut } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, getDocs, setDoc, writeBatch, increment, collection, query, where, getCountFromServer } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+// ===== Firebase config (Claude will fill this in) =====
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDu_NJXDlamj7tXAk4ldUZcjanRfruLJtI",
+  authDomain: "world-through-our-eyes.firebaseapp.com",
+  projectId: "world-through-our-eyes",
+  storageBucket: "world-through-our-eyes.firebasestorage.app",
+  messagingSenderId: "909222180810",
+  appId: "1:909222180810:web:2ded36c0860a0fb63bc133"
+};
+const SITE_URL = "";
+const SUPPORT_URL = "";
+// =======================================================
+{
+const CATS=["all","asian","black","white","women","lgbtq","foreign"],GR=CATS.slice(1),POS=["girls","boys","friendly","humane","food"],NEGF=["rights","conserv","strict","mean","thief","scam","annoy"],FUN=[...POS,...NEGF],TOPS=["discr",...FUN];
+const tcol=c=>POS.includes(c)?"#ff7ac8":"#ff4d5e";
+const KEYS=["sub","t_discr","t_girls","t_boys","t_conserv","t_mean","discr","girls","boys","conserv","mean","forWho","all","asian","black","white","women","lgbtq","foreign","worstFor","bestFor","no1","no2","pickW","pickB","least","most","none","fallback","visitors","pctOf","votes","rank","funNote","tapHint","pctNote","voteFor","youVoted","same","saving","sent","err","nodb","globeErr","close","foot","clicked","loading","removed","t_thief","thief","t_scam","scam","t_annoy","annoy","t_friendly","friendly","t_humane","humane","negL","posL","t_strict","strict","t_food","food","t_rights","rights","resOf","openNow","voteNow","bellOn","bellOff","bellNote","newRes","part","share","copy","copied","needSign","signG","emailPh","sendLink","linkSent","signedAs","signOut","support"];
+const ARGS={worstFor:"g",bestFor:"g",no1:"g",no2:"g",visitors:"pv",pctOf:"pnd",votes:"n",rank:"r",voteFor:"c",youVoted:"c",clicked:"cwb",resOf:"m",openNow:"m",newRes:"m",part:"nv",signedAs:"e"};
+const LANGS=[["en","English"],["my","မြန်မာ"],["ja","日本語"],["zh","简体中文"],["zh-TW","繁體中文"],["ko","한국어"],["th","ไทย"],["vi","Tiếng Việt"],["id","Bahasa Indonesia"],["ms","Bahasa Melayu"],["tl","Filipino"],["hi","हिन्दी"],["bn","বাংলা"],["ne","नेपाली"],["ar","العربية"],["es","Español"],["pt","Português"],["fr","Français"],["de","Deutsch"],["it","Italiano"],["ru","Русский"],["uk","Українська"],["tr","Türkçe"]];
+const RTL=["ar"];
+const L={
+en:["Community votes this month. Drag to spin, pinch to zoom.", "Where is discrimination worst?", "Where are the most beautiful girls?", "Where are the most handsome guys?", "Which country is the most conservative?", "Where are people the meanest?", "Discrimination", "Beautiful girls", "Handsome guys", "Conservative", "Mean people", "For which people?", "Overall", "Asian people", "Black people", "Western white people", "Women", "LGBTQ", "Foreigners", "Most discriminatory · {g}", "Least discriminatory · {g}", "No.1 · {g}", "No.2 · {g}", "Most discriminatory", "Least discriminatory", "Least", "Most", "No results yet", "No votes for this group yet, showing overall.", "{p} of {v} visitors voted.", "{p}% · {n} of {d}", "{n} votes", "rank #{r}", "Based on votes, just opinions.", "Tap a country on the globe to vote.", "Percent = votes for a country ÷ people who signed in that month. You can vote for many countries, but only once per country in each group.", "Vote for {c}", "You voted for {c} this month.", "Most and least can't be the same country.", "Saving…", "Thanks! Your vote is counted.", "Could not save. Try again.", "Voting needs you to be signed in to Claude.", "The globe could not load.", "Close", "Results show what voters think, not official statistics. Counts reset on the 1st of each month.", "{c}: {w} most · {b} least", "Loading the globe…", "Vote removed.", "Where are there the most thieves?", "Most thieves", "Where are the most scams?", "Most scams", "Where are people the most annoying?", "Most annoying", "Where are people the friendliest?", "Friendliest", "Where are people the most humane?", "Most humane", "Bad", "Good", "Which country is the most restrictive?", "Most restrictive", "Which country has the best food?", "Best food", "Which country has the fewest human rights?", "Fewest human rights", "{m} results", "Voting for {m} is open, results next month.", "Your votes count for this month", "Notify: on", "Notify: off", "Shows a notice here when new results are out", "New results for {m} are out!", "{n} people voted this month · {v} visitors", "Share", "Copy link", "Link copied!", "Sign in to vote. One account = one vote per country.", "Sign in with Google", "Your email", "Email me a sign-in link", "Check your email and open the link to sign in.", "Signed in: {e}", "Sign out", "Support this site"],
+my:["ဒီလ လူထုမဲ ရလဒ်။ ဆွဲပြီး လှည့်ပါ၊ လက်နှစ်ချောင်းနဲ့ ချဲ့ကြည့်ပါ။", "ခွဲခြားဆက်ဆံမှု ဘယ်မှာအဆိုးဆုံးလဲ", "မိန်းကလေး အချောဆုံး ဘယ်နိုင်ငံလဲ", "ယောက်ျားလေး အခန့်ဆုံး ဘယ်နိုင်ငံလဲ", "ဘယ်နိုင်ငံက ရှေးရိုးအစွဲဆုံးလဲ", "စိတ်ထားအဆိုးဆုံး လူတွေ ဘယ်မှာလဲ", "ခွဲခြားဆက်ဆံမှု", "ချောတဲ့ မိန်းကလေး", "ခန့်ချော ယောက်ျားလေး", "ရှေးရိုးစွဲ", "စိတ်ထားဆိုးတဲ့ လူ", "ဘယ်လို လူတွေအတွက်လဲ", "အားလုံးခြုံငုံ", "အာရှလူမျိုး", "လူမည်း", "အနောက်တိုင်း လူဖြူ", "အမျိုးသမီး", "LGBTQ", "နိုင်ငံခြားသား", "ခွဲခြားမှု အများဆုံး · {g}", "ခွဲခြားမှု အနည်းဆုံး · {g}", "နံပါတ် ၁ · {g}", "နံပါတ် ၂ · {g}", "ခွဲခြားမှု အများဆုံး", "ခွဲခြားမှု အနည်းဆုံး", "အနည်းဆုံး", "အများဆုံး", "ရလဒ် မရှိသေးပါ", "ဒီအုပ်စုအတွက် မဲမရှိသေးလို့ ခြုံငုံရလဒ်ကို ပြထားတယ်။", "ဝင်ကြည့်သူ {v} ယောက်မှာ {p} ယောက် မဲပေးခဲ့တယ်။", "{p}% · {d} ယောက်မှာ {n}", "မဲ {n}", "အဆင့် {r}", "မဲအရ အမြင်သက်သက်ပါ။", "ကမ္ဘာလုံးပေါ်က နိုင်ငံကို နှိပ်ပြီး မဲပေးပါ။", "ရာခိုင်နှုန်း = နိုင်ငံရဲ့ မဲ ÷ အဲဒီလ အကောင့်ဝင်ခဲ့တဲ့ လူဦးရေ။ နိုင်ငံ အများကြီးကို မဲပေးလို့ရတယ်၊ ဒါပေမဲ့ အုပ်စုတစ်ခုမှာ နိုင်ငံတစ်ခုကို တစ်မဲပဲ။", "{c} ကို မဲပေးမည်", "ဒီလ {c} ကို မဲပေးပြီးပြီ။", "အများဆုံးနဲ့ အနည်းဆုံး တူလို့ မရပါ။", "သိမ်းနေသည်…", "ကျေးဇူးပါ! မဲ ရေတွက်ပြီးပါပြီ။", "သိမ်းလို့ မရပါ။ ထပ်စမ်းပါ။", "မဲပေးဖို့ Claude မှာ sign in ဝင်ထားဖို့ လိုတယ်။", "ကမ္ဘာလုံး တင်လို့ မရပါ။", "ပိတ်မည်", "ဒီရလဒ်တွေက မဲပေးသူတွေရဲ့ အမြင်ဖြစ်ပြီး တရားဝင် စာရင်းအင်း မဟုတ်ပါ။ လဆန်း ၁ ရက်နေ့တိုင်း အသစ်ပြန်စတယ်။", "{c}: အများဆုံး {w} · အနည်းဆုံး {b}", "ကမ္ဘာလုံး တင်နေသည်…", "မဲ ပြန်ဖြုတ်ပြီးပါပြီ။", "သူခိုး အများဆုံး ဘယ်နိုင်ငံလဲ", "သူခိုး အများဆုံး", "လိမ်လည်မှု အများဆုံး ဘယ်နိုင်ငံလဲ", "လိမ်လည်မှု အများဆုံး", "နားပူ အများဆုံး ဘယ်နိုင်ငံလဲ", "နားပူ အများဆုံး", "လူတွေ အဖော်ရွေဆုံး ဘယ်နိုင်ငံလဲ", "ဖော်ရွေဆုံး", "လူသားဆန်ဆုံး ဘယ်နိုင်ငံလဲ", "လူသားဆန်ဆုံး", "မကောင်းတာ", "ကောင်းတာ", "အချုပ်ချယ်ဆုံး ဘယ်နိုင်ငံလဲ", "အချုပ်ချယ်ဆုံး", "အစားအစာ အကောင်းဆုံး ဘယ်နိုင်ငံလဲ", "အစားအစာ အကောင်းဆုံး", "လူ့အခွင့်အရေး အနည်းဆုံး ဘယ်နိုင်ငံလဲ", "လူ့အခွင့်အရေး အနည်းဆုံး", "{m} ရလဒ်", "{m} မဲပေးချိန် ဖွင့်ထားတယ်၊ ရလဒ် နောက်လ ထွက်မယ်။", "မင်းရဲ့ မဲက ဒီလအတွက်", "အသိပေးချက်: ဖွင့်", "အသိပေးချက်: ပိတ်", "ရလဒ်အသစ် ထွက်ရင် ဒီ page မှာ အသိပေးမယ်", "{m} ရလဒ်အသစ် ထွက်ပြီ!", "ဒီလ လူ {n} ယောက် မဲပေးပြီး · ဝင်ကြည့်သူ {v} ယောက်", "မျှဝေမည်", "Link ကူးမည်", "Link ကူးပြီးပါပြီ!", "မဲပေးဖို့ အကောင့်ဝင်ပါ။ အကောင့်တစ်ခု = နိုင်ငံတစ်ခုကို တစ်မဲ။", "Google နဲ့ ဝင်မည်", "မင်းရဲ့ email", "Email ကို ဝင်ရန် link ပို့ပါ", "Email ကိုစစ်ပြီး link ကို ဖွင့်ပါ။", "ဝင်ထားသည်: {e}", "ထွက်မည်", "ဒီဆိုဒ်ကို ကူညီမည်"],
+ja:["今月のみんなの投票。ドラッグで回転、ピンチで拡大。", "差別が一番ひどいのはどこ？", "一番かわいい女の子がいる国は？", "一番イケメンが多い国は？", "一番保守的な国は？", "一番意地悪な人が多い国は？", "差別", "美女", "イケメン", "保守的", "意地悪な人", "誰に対して？", "全体", "アジア人", "黒人", "欧米の白人", "女性", "LGBTQ", "外国人", "差別が最も多い · {g}", "差別が最も少ない · {g}", "1位 · {g}", "2位 · {g}", "差別が多い", "差別が少ない", "少ない", "多い", "まだ結果はありません", "このグループはまだ投票がないため、全体を表示しています。", "訪問者{v}人中{p}人が投票。", "{p}% · {d}人中{n}人", "{n}票", "{r}位", "投票による意見です。", "地球儀の国をタップして投票。", "％＝その国への票数 ÷ 今月サイトを開いた人数。", "{c}に投票", "今月は{c}に投票済みです。", "多いと少ないに同じ国は選べません。", "保存中…", "ありがとう！投票しました。", "保存できませんでした。もう一度お試しください。", "投票するにはClaudeにサインインしてください。", "地球儀を読み込めませんでした。", "閉じる", "結果は投票者の意見で、公式統計ではありません。毎月1日にリセットされます。", "{c}：多い {w} · 少ない {b}", "地球儀を読み込み中…", "投票を取り消しました。", "泥棒が一番多い国は？", "泥棒が多い", "詐欺が一番多い国は？", "詐欺が多い", "一番うるさい人が多い国は？", "うるさい", "一番フレンドリーな国は？", "フレンドリー", "一番人情味がある国は？", "人情味がある", "悪い", "良い", "一番規制が厳しい国は？", "規制が厳しい", "一番食べ物がおいしい国は？", "食べ物がおいしい", "人権が一番少ない国は？", "人権が少ない", "{m}の結果", "{m}の投票受付中、結果は来月。", "あなたの票は今月分です", "通知：オン", "通知：オフ", "新しい結果が出たらここでお知らせします", "{m}の結果が出ました！", "今月{n}人が投票 · 訪問者{v}人", "シェア", "リンクをコピー", "コピーしました！", "投票するにはログイン。1アカウント＝1国1票。", "Googleでログイン", "メールアドレス", "ログインリンクをメールで送る", "メールを確認してリンクを開いてください。", "ログイン中：{e}", "ログアウト", "このサイトを応援する"],
+zh:["本月社区投票。拖动旋转，双指缩放。", "哪里的歧视最严重？", "哪个国家的女孩最漂亮？", "哪个国家的男生最帅？", "哪个国家最保守？", "哪里的人最刻薄？", "歧视", "美女", "帅哥", "保守", "刻薄的人", "针对哪些人？", "总体", "亚洲人", "黑人", "西方白人", "女性", "LGBTQ", "外国人", "歧视最严重 · {g}", "歧视最轻 · {g}", "第1名 · {g}", "第2名 · {g}", "歧视最严重", "歧视最轻", "最轻", "最重", "暂无结果", "该群体暂无投票，显示总体结果。", "{v}位访客中有{p}位投票。", "{p}% · {d}人中{n}人", "{n}票", "第{r}名", "基于投票，仅代表观点。", "点击地球上的国家进行投票。", "百分比 = 该国得票数 ÷ 本月打开网站的人数。", "投票给{c}", "你本月已投票给{c}。", "最重和最轻不能是同一个国家。", "保存中…", "谢谢！你的投票已计入。", "无法保存，请重试。", "投票需要登录 Claude。", "地球加载失败。", "关闭", "结果仅代表投票者的看法，并非官方统计。每月1日重置。", "{c}：最重 {w} · 最轻 {b}", "正在加载地球…", "已取消投票。", "哪个国家小偷最多？", "小偷最多", "哪个国家诈骗最多？", "诈骗最多", "哪里的人最烦人？", "最烦人", "哪里的人最友善？", "最友善", "哪里的人最有人情味？", "最有人情味", "负面", "正面", "哪个国家管控最严？", "管控最严", "哪个国家的食物最好吃？", "美食最好", "哪个国家人权最少？", "人权最少", "{m}结果", "{m}投票进行中，结果下月公布。", "你的投票计入本月", "通知：开", "通知：关", "有新结果时在此页面提醒", "{m}的新结果出来了！", "本月{n}人投票 · {v}位访客", "分享", "复制链接", "已复制链接！", "登录后投票。一个账号对每个国家一票。", "使用 Google 登录", "你的邮箱", "发送登录链接到邮箱", "请查收邮件并打开链接登录。", "已登录：{e}", "退出", "支持本站"],
+"zh-TW":["本月社群投票。拖曳旋轉，雙指縮放。", "哪裡的歧視最嚴重？", "哪個國家的女孩最漂亮？", "哪個國家的男生最帥？", "哪個國家最保守？", "哪裡的人最刻薄？", "歧視", "美女", "帥哥", "保守", "刻薄的人", "針對哪些人？", "整體", "亞洲人", "黑人", "西方白人", "女性", "LGBTQ", "外國人", "歧視最嚴重 · {g}", "歧視最輕 · {g}", "第1名 · {g}", "第2名 · {g}", "歧視最嚴重", "歧視最輕", "最輕", "最重", "尚無結果", "該族群暫無投票，顯示整體結果。", "{v}位訪客中有{p}位投票。", "{p}% · {d}人中{n}人", "{n}票", "第{r}名", "根據投票，僅代表看法。", "點擊地球上的國家來投票。", "百分比 = 該國得票數 ÷ 本月開啟網站的人數。", "投票給{c}", "你本月已投票給{c}。", "最重和最輕不能是同一個國家。", "儲存中…", "謝謝！你的投票已計入。", "無法儲存，請再試一次。", "投票需要登入 Claude。", "地球載入失敗。", "關閉", "結果僅代表投票者的看法，並非官方統計。每月1日重置。", "{c}：最重 {w} · 最輕 {b}", "正在載入地球…", "已取消投票。", "哪個國家小偷最多？", "小偷最多", "哪個國家詐騙最多？", "詐騙最多", "哪裡的人最煩人？", "最煩人", "哪裡的人最友善？", "最友善", "哪裡的人最有人情味？", "最有人情味", "負面", "正面", "哪個國家管控最嚴？", "管控最嚴", "哪個國家的食物最好吃？", "美食最好", "哪個國家人權最少？", "人權最少", "{m}結果", "{m}投票進行中，結果下月公布。", "你的投票計入本月", "通知：開", "通知：關", "有新結果時在此頁面提醒", "{m}的新結果出爐了！", "本月{n}人投票 · {v}位訪客", "分享", "複製連結", "已複製連結！", "登入後投票。一個帳號對每個國家一票。", "使用 Google 登入", "你的電子郵件", "寄送登入連結到信箱", "請查看電子郵件並開啟連結登入。", "已登入：{e}", "登出", "支持本站"],
+ko:["이번 달 커뮤니티 투표. 드래그로 회전, 핀치로 확대.", "차별이 가장 심한 곳은?", "여자가 가장 예쁜 나라는?", "남자가 가장 잘생긴 나라는?", "가장 보수적인 나라는?", "사람들이 가장 못된 곳은?", "차별", "미녀", "미남", "보수적", "못된 사람", "누구에 대한?", "전체", "아시아인", "흑인", "서양 백인", "여성", "LGBTQ", "외국인", "차별 가장 심함 · {g}", "차별 가장 적음 · {g}", "1위 · {g}", "2위 · {g}", "차별 심함", "차별 적음", "적음", "심함", "아직 결과가 없습니다", "이 그룹은 아직 투표가 없어 전체 결과를 보여줍니다.", "방문자 {v}명 중 {p}명 투표.", "{p}% · {d}명 중 {n}명", "{n}표", "{r}위", "투표 기반 의견일 뿐입니다.", "지구본에서 나라를 탭해 투표하세요.", "퍼센트 = 해당 나라 득표수 ÷ 이번 달 사이트 방문자 수.", "{c}에 투표", "이번 달 {c}에 투표했습니다.", "심함과 적음에 같은 나라를 고를 수 없습니다.", "저장 중…", "감사합니다! 투표가 반영되었습니다.", "저장하지 못했습니다. 다시 시도하세요.", "투표하려면 Claude에 로그인해야 합니다.", "지구본을 불러오지 못했습니다.", "닫기", "결과는 투표자의 의견이며 공식 통계가 아닙니다. 매월 1일 초기화됩니다.", "{c}: 심함 {w} · 적음 {b}", "지구본 불러오는 중…", "투표를 취소했습니다.", "도둑이 가장 많은 나라는?", "도둑 최다", "사기가 가장 많은 나라는?", "사기 최다", "사람들이 가장 짜증나는 곳은?", "가장 짜증남", "사람들이 가장 친절한 곳은?", "가장 친절함", "가장 인간적인 나라는?", "가장 인간적", "나쁨", "좋음", "가장 통제가 심한 나라는?", "통제 최다", "음식이 가장 맛있는 나라는?", "음식 최고", "인권이 가장 부족한 나라는?", "인권 최저", "{m} 결과", "{m} 투표 진행 중, 결과는 다음 달.", "내 투표는 이번 달에 반영됩니다", "알림: 켜짐", "알림: 꺼짐", "새 결과가 나오면 이 페이지에서 알려줍니다", "{m} 새 결과가 나왔습니다!", "이번 달 {n}명 투표 · 방문자 {v}명", "공유", "링크 복사", "링크를 복사했습니다!", "투표하려면 로그인하세요. 계정 하나 = 나라당 한 표.", "Google로 로그인", "이메일 주소", "로그인 링크 이메일로 받기", "이메일을 확인하고 링크를 여세요.", "로그인됨: {e}", "로그아웃", "사이트 후원하기"],
+th:["ผลโหวตของชุมชนเดือนนี้ ลากเพื่อหมุน ใช้สองนิ้วเพื่อซูม", "ที่ไหนเลือกปฏิบัติมากที่สุด?", "ประเทศไหนสาวสวยที่สุด?", "ประเทศไหนหนุ่มหล่อที่สุด?", "ประเทศไหนหัวโบราณที่สุด?", "ที่ไหนคนใจร้ายที่สุด?", "การเลือกปฏิบัติ", "สาวสวย", "หนุ่มหล่อ", "หัวโบราณ", "คนใจร้าย", "ต่อคนกลุ่มไหน?", "ภาพรวม", "คนเอเชีย", "คนผิวดำ", "คนผิวขาวตะวันตก", "ผู้หญิง", "LGBTQ", "ชาวต่างชาติ", "เลือกปฏิบัติมากที่สุด · {g}", "เลือกปฏิบัติน้อยที่สุด · {g}", "อันดับ 1 · {g}", "อันดับ 2 · {g}", "เลือกปฏิบัติมาก", "เลือกปฏิบัติน้อย", "น้อย", "มาก", "ยังไม่มีผล", "กลุ่มนี้ยังไม่มีโหวต จึงแสดงภาพรวม", "ผู้เข้าชม {v} คน โหวต {p} คน", "{p}% · {n} จาก {d} คน", "{n} โหวต", "อันดับ {r}", "จากการโหวต เป็นเพียงความเห็น", "แตะประเทศบนลูกโลกเพื่อโหวต", "เปอร์เซ็นต์ = โหวตของประเทศ ÷ จำนวนคนที่เปิดเว็บเดือนนี้ หนึ่งโหวตต่อกลุ่มหรือหัวข้อต่อเดือน", "โหวตให้{c}", "เดือนนี้คุณโหวตให้{c}แล้ว", "มากและน้อยเป็นประเทศเดียวกันไม่ได้", "กำลังบันทึก…", "ขอบคุณ! นับโหวตของคุณแล้ว", "บันทึกไม่ได้ ลองอีกครั้ง", "ต้องลงชื่อเข้าใช้ Claude เพื่อโหวต", "โหลดลูกโลกไม่ได้", "ปิด", "ผลลัพธ์เป็นความเห็นของผู้โหวต ไม่ใช่สถิติทางการ รีเซ็ตทุกวันที่ 1 ของเดือน", "{c}: มาก {w} · น้อย {b}", "กำลังโหลดลูกโลก…", "ยกเลิกโหวตแล้ว", "ประเทศไหนขโมยเยอะที่สุด?", "ขโมยเยอะสุด", "ประเทศไหนมิจฉาชีพเยอะที่สุด?", "มิจฉาชีพเยอะสุด", "ที่ไหนคนน่ารำคาญที่สุด?", "น่ารำคาญสุด", "ที่ไหนคนเป็นมิตรที่สุด?", "เป็นมิตรสุด", "ที่ไหนคนมีมนุษยธรรมที่สุด?", "มีมนุษยธรรมสุด", "ด้านลบ", "ด้านบวก", "ประเทศไหนเข้มงวดควบคุมที่สุด?", "ควบคุมมากสุด", "ประเทศไหนอาหารอร่อยที่สุด?", "อาหารอร่อยสุด", "ประเทศไหนสิทธิมนุษยชนน้อยที่สุด?", "สิทธิมนุษยชนน้อยสุด", "ผล{m}", "เปิดโหวต{m}อยู่ ผลออกเดือนหน้า", "โหวตของคุณนับในเดือนนี้", "แจ้งเตือน: เปิด", "แจ้งเตือน: ปิด", "แจ้งในหน้านี้เมื่อผลใหม่ออก", "ผล{m}ออกแล้ว!", "เดือนนี้โหวตแล้ว {n} คน · ผู้เข้าชม {v} คน", "แชร์", "คัดลอกลิงก์", "คัดลอกลิงก์แล้ว!", "เข้าสู่ระบบเพื่อโหวต 1 บัญชี = 1 โหวตต่อประเทศ", "เข้าสู่ระบบด้วย Google", "อีเมลของคุณ", "ส่งลิงก์เข้าสู่ระบบทางอีเมล", "ตรวจอีเมลแล้วเปิดลิงก์เพื่อเข้าสู่ระบบ", "เข้าสู่ระบบแล้ว: {e}", "ออกจากระบบ", "สนับสนุนเว็บนี้"],
+vi:["Bình chọn cộng đồng tháng này. Kéo để xoay, chụm để phóng to.", "Nơi nào phân biệt đối xử tệ nhất?", "Nước nào có con gái đẹp nhất?", "Nước nào có con trai đẹp trai nhất?", "Nước nào bảo thủ nhất?", "Nơi nào người ta xấu tính nhất?", "Phân biệt đối xử", "Gái đẹp", "Trai đẹp", "Bảo thủ", "Người xấu tính", "Đối với ai?", "Tổng thể", "Người châu Á", "Người da đen", "Người da trắng phương Tây", "Phụ nữ", "LGBTQ", "Người nước ngoài", "Phân biệt nhiều nhất · {g}", "Phân biệt ít nhất · {g}", "Hạng 1 · {g}", "Hạng 2 · {g}", "Phân biệt nhiều", "Phân biệt ít", "Ít", "Nhiều", "Chưa có kết quả", "Nhóm này chưa có phiếu, đang hiện tổng thể.", "{p} trên {v} người truy cập đã bình chọn.", "{p}% · {n} trên {d}", "{n} phiếu", "hạng {r}", "Dựa trên bình chọn, chỉ là ý kiến.", "Chạm vào một nước trên quả địa cầu để bình chọn.", "Phần trăm = số phiếu của nước ÷ số người mở trang tháng này.", "Bình chọn {c}", "Tháng này bạn đã bình chọn {c}.", "Nhiều nhất và ít nhất không thể cùng một nước.", "Đang lưu…", "Cảm ơn! Phiếu của bạn đã được tính.", "Không lưu được. Thử lại.", "Cần đăng nhập Claude để bình chọn.", "Không tải được quả địa cầu.", "Đóng", "Kết quả là ý kiến người bình chọn, không phải thống kê chính thức. Đặt lại vào ngày 1 mỗi tháng.", "{c}: nhiều {w} · ít {b}", "Đang tải quả địa cầu…", "Đã hủy phiếu.", "Nước nào nhiều trộm nhất?", "Nhiều trộm nhất", "Nước nào nhiều lừa đảo nhất?", "Nhiều lừa đảo nhất", "Nơi nào người ta phiền nhất?", "Phiền nhất", "Nơi nào người ta thân thiện nhất?", "Thân thiện nhất", "Nơi nào người ta nhân văn nhất?", "Nhân văn nhất", "Tiêu cực", "Tích cực", "Nước nào hạn chế tự do nhất?", "Hạn chế nhất", "Nước nào có đồ ăn ngon nhất?", "Đồ ăn ngon nhất", "Nước nào ít nhân quyền nhất?", "Ít nhân quyền nhất", "Kết quả {m}", "Đang bình chọn {m}, kết quả tháng sau.", "Phiếu của bạn tính cho tháng này", "Thông báo: bật", "Thông báo: tắt", "Hiện thông báo tại đây khi có kết quả mới", "Đã có kết quả {m}!", "{n} người đã bình chọn tháng này · {v} lượt truy cập", "Chia sẻ", "Sao chép liên kết", "Đã sao chép!", "Đăng nhập để bình chọn. Một tài khoản = một phiếu mỗi nước.", "Đăng nhập bằng Google", "Email của bạn", "Gửi liên kết đăng nhập qua email", "Hãy kiểm tra email và mở liên kết để đăng nhập.", "Đã đăng nhập: {e}", "Đăng xuất", "Ủng hộ trang này"],
+id:["Voting komunitas bulan ini. Seret untuk memutar, cubit untuk zoom.", "Di mana diskriminasi paling parah?", "Negara mana yang ceweknya paling cantik?", "Negara mana yang cowoknya paling ganteng?", "Negara mana yang paling konservatif?", "Di mana orangnya paling jahat?", "Diskriminasi", "Cewek cantik", "Cowok ganteng", "Konservatif", "Orang jahat", "Terhadap siapa?", "Keseluruhan", "Orang Asia", "Orang kulit hitam", "Orang kulit putih Barat", "Perempuan", "LGBTQ", "Orang asing", "Paling diskriminatif · {g}", "Paling tidak diskriminatif · {g}", "No.1 · {g}", "No.2 · {g}", "Paling diskriminatif", "Paling tidak diskriminatif", "Paling sedikit", "Paling banyak", "Belum ada hasil", "Belum ada suara untuk kelompok ini, menampilkan keseluruhan.", "{p} dari {v} pengunjung memilih.", "{p}% · {n} dari {d}", "{n} suara", "peringkat {r}", "Berdasarkan voting, hanya opini.", "Ketuk negara di globe untuk memilih.", "Persen = suara untuk negara ÷ orang yang membuka situs bulan ini.", "Pilih {c}", "Bulan ini kamu sudah memilih {c}.", "Paling banyak dan paling sedikit tidak boleh negara yang sama.", "Menyimpan…", "Terima kasih! Suaramu sudah dihitung.", "Gagal menyimpan. Coba lagi.", "Untuk memilih, kamu harus masuk ke Claude.", "Globe gagal dimuat.", "Tutup", "Hasil ini pendapat pemilih, bukan statistik resmi. Direset setiap tanggal 1.", "{c}: banyak {w} · sedikit {b}", "Memuat globe…", "Suara dibatalkan.", "Negara mana yang paling banyak pencuri?", "Paling banyak pencuri", "Negara mana yang paling banyak penipuan?", "Paling banyak penipuan", "Di mana orangnya paling menyebalkan?", "Paling menyebalkan", "Di mana orangnya paling ramah?", "Paling ramah", "Di mana orangnya paling manusiawi?", "Paling manusiawi", "Buruk", "Baik", "Negara mana yang paling mengekang?", "Paling mengekang", "Negara mana yang makanannya paling enak?", "Makanan terenak", "Negara mana yang hak asasi manusianya paling sedikit?", "HAM paling sedikit", "Hasil {m}", "Voting {m} dibuka, hasil bulan depan.", "Suaramu dihitung untuk bulan ini", "Notifikasi: aktif", "Notifikasi: mati", "Menampilkan pemberitahuan di sini saat hasil baru keluar", "Hasil {m} sudah keluar!", "{n} orang memilih bulan ini · {v} pengunjung", "Bagikan", "Salin tautan", "Tautan disalin!", "Masuk untuk memilih. Satu akun = satu suara per negara.", "Masuk dengan Google", "Email kamu", "Kirim tautan masuk ke email", "Cek email dan buka tautannya untuk masuk.", "Masuk sebagai: {e}", "Keluar", "Dukung situs ini"],
+ms:["Undian komuniti bulan ini. Seret untuk putar, cubit untuk zum.", "Di manakah diskriminasi paling teruk?", "Negara mana gadisnya paling cantik?", "Negara mana lelakinya paling kacak?", "Negara mana paling konservatif?", "Di manakah orang paling jahat?", "Diskriminasi", "Gadis cantik", "Lelaki kacak", "Konservatif", "Orang jahat", "Terhadap siapa?", "Keseluruhan", "Orang Asia", "Orang kulit hitam", "Orang kulit putih Barat", "Wanita", "LGBTQ", "Orang asing", "Paling diskriminasi · {g}", "Paling kurang diskriminasi · {g}", "No.1 · {g}", "No.2 · {g}", "Paling diskriminasi", "Paling kurang diskriminasi", "Kurang", "Banyak", "Belum ada keputusan", "Belum ada undian untuk kumpulan ini, memaparkan keseluruhan.", "{p} daripada {v} pelawat mengundi.", "{p}% · {n} daripada {d}", "{n} undi", "kedudukan {r}", "Berdasarkan undian, pendapat sahaja.", "Ketik negara pada glob untuk mengundi.", "Peratus = undi untuk negara ÷ orang yang membuka laman ini bulan ini.", "Undi {c}", "Anda telah mengundi {c} bulan ini.", "Paling banyak dan paling kurang tidak boleh negara yang sama.", "Menyimpan…", "Terima kasih! Undi anda dikira.", "Gagal menyimpan. Cuba lagi.", "Anda perlu log masuk ke Claude untuk mengundi.", "Glob gagal dimuatkan.", "Tutup", "Keputusan ialah pendapat pengundi, bukan statistik rasmi. Ditetapkan semula pada 1 haribulan setiap bulan.", "{c}: banyak {w} · kurang {b}", "Memuatkan glob…", "Undi dibatalkan.", "Negara mana paling banyak pencuri?", "Paling banyak pencuri", "Negara mana paling banyak penipuan?", "Paling banyak penipuan", "Di manakah orang paling menjengkelkan?", "Paling menjengkelkan", "Di manakah orang paling mesra?", "Paling mesra", "Di manakah orang paling berperikemanusiaan?", "Paling berperikemanusiaan", "Buruk", "Baik", "Negara mana paling mengongkong?", "Paling mengongkong", "Negara mana makanannya paling sedap?", "Makanan tersedap", "Negara mana paling kurang hak asasi manusia?", "Paling kurang hak asasi", "Keputusan {m}", "Undian {m} dibuka, keputusan bulan depan.", "Undi anda dikira untuk bulan ini", "Pemberitahuan: hidup", "Pemberitahuan: mati", "Paparkan notis di sini apabila keputusan baharu keluar", "Keputusan {m} sudah keluar!", "{n} orang mengundi bulan ini · {v} pelawat", "Kongsi", "Salin pautan", "Pautan disalin!", "Log masuk untuk mengundi. Satu akaun = satu undi bagi setiap negara.", "Log masuk dengan Google", "E-mel anda", "Hantar pautan log masuk ke e-mel", "Semak e-mel dan buka pautan untuk log masuk.", "Log masuk sebagai: {e}", "Log keluar", "Sokong laman ini"],
+tl:["Boto ng komunidad ngayong buwan. I-drag para paikutin, i-pinch para mag-zoom.", "Saan pinakamalala ang diskriminasyon?", "Saang bansa ang pinakamagagandang babae?", "Saang bansa ang pinakaguwapong lalaki?", "Aling bansa ang pinakakonserbatibo?", "Saan pinakamasasama ang ugali ng tao?", "Diskriminasyon", "Magagandang babae", "Guwapong lalaki", "Konserbatibo", "Masasamang ugali", "Para kanino?", "Kabuuan", "Mga Asyano", "Mga Itim", "Mga puting Kanluranin", "Kababaihan", "LGBTQ", "Mga dayuhan", "Pinakamapandiskrimina · {g}", "Pinakakaunting diskriminasyon · {g}", "Ika-1 · {g}", "Ika-2 · {g}", "Pinakamapandiskrimina", "Pinakakaunting diskriminasyon", "Pinakakaunti", "Pinakamarami", "Wala pang resulta", "Wala pang boto para sa grupong ito, ipinapakita ang kabuuan.", "{p} sa {v} bisita ang bumoto.", "{p}% · {n} sa {d}", "{n} boto", "ranggo #{r}", "Batay sa boto, opinyon lang.", "I-tap ang bansa sa globo para bumoto.", "Porsiyento = boto sa bansa ÷ mga taong nagbukas ng site ngayong buwan.", "Bumoto para sa {c}", "Bumoto ka na para sa {c} ngayong buwan.", "Hindi puwedeng parehong bansa ang pinakamarami at pinakakaunti.", "Sine-save…", "Salamat! Nabilang na ang boto mo.", "Hindi ma-save. Subukan ulit.", "Kailangan mong mag-sign in sa Claude para bumoto.", "Hindi ma-load ang globo.", "Isara", "Ang resulta ay opinyon ng mga bumoto, hindi opisyal na estadistika. Nire-reset tuwing ika-1 ng buwan.", "{c}: marami {w} · kaunti {b}", "Nilo-load ang globo…", "Binawi ang boto.", "Saang bansa ang pinakamaraming magnanakaw?", "Pinakamaraming magnanakaw", "Saang bansa ang pinakamaraming scam?", "Pinakamaraming scam", "Saan pinakanakakainis ang mga tao?", "Pinakanakakainis", "Saan pinakamagiliw ang mga tao?", "Pinakamagiliw", "Saan pinakamakatao ang mga tao?", "Pinakamakatao", "Masama", "Mabuti", "Aling bansa ang pinakamahigpit?", "Pinakamahigpit", "Aling bansa ang may pinakamasarap na pagkain?", "Pinakamasarap na pagkain", "Aling bansa ang may pinakakaunting karapatang pantao?", "Pinakakaunting karapatang pantao", "Resulta ng {m}", "Bukas ang botohan para sa {m}, resulta sa susunod na buwan.", "Para sa buwang ito ang boto mo", "Abiso: on", "Abiso: off", "Magpapakita ng abiso rito kapag may bagong resulta", "Labas na ang resulta ng {m}!", "{n} tao ang bumoto ngayong buwan · {v} bisita", "Ibahagi", "Kopyahin ang link", "Nakopya ang link!", "Mag-sign in para bumoto. Isang account = isang boto bawat bansa.", "Mag-sign in gamit ang Google", "Email mo", "I-email sa akin ang sign-in link", "Tingnan ang email mo at buksan ang link para mag-sign in.", "Naka-sign in: {e}", "Mag-sign out", "Suportahan ang site na ito"],
+hi:["इस महीने के सामुदायिक वोट। घुमाने के लिए खींचें, ज़ूम के लिए पिंच करें।", "भेदभाव सबसे ज़्यादा कहाँ है?", "किस देश की लड़कियाँ सबसे सुंदर हैं?", "किस देश के लड़के सबसे हैंडसम हैं?", "कौन सा देश सबसे रूढ़िवादी है?", "कहाँ के लोग सबसे बुरे स्वभाव के हैं?", "भेदभाव", "सुंदर लड़कियाँ", "हैंडसम लड़के", "रूढ़िवादी", "बुरे लोग", "किन लोगों के लिए?", "कुल मिलाकर", "एशियाई लोग", "अश्वेत लोग", "पश्चिमी गोरे लोग", "महिलाएँ", "LGBTQ", "विदेशी", "सबसे ज़्यादा भेदभाव · {g}", "सबसे कम भेदभाव · {g}", "नंबर 1 · {g}", "नंबर 2 · {g}", "सबसे ज़्यादा भेदभाव", "सबसे कम भेदभाव", "कम", "ज़्यादा", "अभी कोई परिणाम नहीं", "इस समूह के लिए अभी वोट नहीं, कुल परिणाम दिखा रहे हैं।", "{v} में से {p} आगंतुकों ने वोट दिया।", "{p}% · {d} में से {n}", "{n} वोट", "रैंक {r}", "वोट पर आधारित, केवल राय।", "वोट देने के लिए ग्लोब पर किसी देश को टैप करें।", "प्रतिशत = देश के वोट ÷ इस महीने साइट खोलने वाले लोग।", "{c} को वोट दें", "आपने इस महीने {c} को वोट दिया।", "सबसे ज़्यादा और सबसे कम एक ही देश नहीं हो सकता।", "सेव हो रहा है…", "धन्यवाद! आपका वोट गिना गया।", "सेव नहीं हो सका। फिर कोशिश करें।", "वोट देने के लिए Claude में साइन इन करना ज़रूरी है।", "ग्लोब लोड नहीं हो सका।", "बंद करें", "परिणाम वोटरों की राय हैं, आधिकारिक आँकड़े नहीं। हर महीने की 1 तारीख को रीसेट होते हैं।", "{c}: ज़्यादा {w} · कम {b}", "ग्लोब लोड हो रहा है…", "वोट हटा दिया गया।", "किस देश में सबसे ज़्यादा चोर हैं?", "सबसे ज़्यादा चोर", "किस देश में सबसे ज़्यादा धोखाधड़ी है?", "सबसे ज़्यादा धोखाधड़ी", "कहाँ के लोग सबसे परेशान करने वाले हैं?", "सबसे परेशान करने वाले", "कहाँ के लोग सबसे मिलनसार हैं?", "सबसे मिलनसार", "कहाँ के लोग सबसे इंसानियत वाले हैं?", "सबसे इंसानियत वाले", "बुरा", "अच्छा", "कौन सा देश सबसे ज़्यादा पाबंदियों वाला है?", "सबसे ज़्यादा पाबंदी", "किस देश का खाना सबसे अच्छा है?", "सबसे अच्छा खाना", "किस देश में सबसे कम मानवाधिकार हैं?", "सबसे कम मानवाधिकार", "{m} के परिणाम", "{m} की वोटिंग चालू है, परिणाम अगले महीने।", "आपके वोट इस महीने के लिए गिने जाते हैं", "सूचना: चालू", "सूचना: बंद", "नए परिणाम आने पर यहाँ सूचना दिखेगी", "{m} के नए परिणाम आ गए!", "इस महीने {n} लोगों ने वोट दिया · {v} आगंतुक", "शेयर करें", "लिंक कॉपी करें", "लिंक कॉपी हो गया!", "वोट देने के लिए साइन इन करें। एक अकाउंट = हर देश के लिए एक वोट।", "Google से साइन इन करें", "आपका ईमेल", "साइन-इन लिंक ईमेल करें", "ईमेल देखें और साइन इन करने के लिए लिंक खोलें।", "साइन इन: {e}", "साइन आउट", "इस साइट का समर्थन करें"],
+bn:["এই মাসের কমিউনিটি ভোট। ঘোরাতে টানুন, জুম করতে পিঞ্চ করুন।", "বৈষম্য সবচেয়ে বেশি কোথায়?", "কোন দেশের মেয়েরা সবচেয়ে সুন্দর?", "কোন দেশের ছেলেরা সবচেয়ে হ্যান্ডসাম?", "কোন দেশ সবচেয়ে রক্ষণশীল?", "কোথাকার মানুষ সবচেয়ে খারাপ স্বভাবের?", "বৈষম্য", "সুন্দরী মেয়ে", "হ্যান্ডসাম ছেলে", "রক্ষণশীল", "খারাপ মানুষ", "কাদের প্রতি?", "সামগ্রিক", "এশীয়", "কৃষ্ণাঙ্গ", "পশ্চিমা শ্বেতাঙ্গ", "নারী", "LGBTQ", "বিদেশি", "সবচেয়ে বেশি বৈষম্য · {g}", "সবচেয়ে কম বৈষম্য · {g}", "১ নম্বর · {g}", "২ নম্বর · {g}", "সবচেয়ে বেশি বৈষম্য", "সবচেয়ে কম বৈষম্য", "কম", "বেশি", "এখনো কোনো ফলাফল নেই", "এই গ্রুপে এখনো ভোট নেই, সামগ্রিক দেখানো হচ্ছে।", "{v} জন দর্শকের মধ্যে {p} জন ভোট দিয়েছেন।", "{p}% · {d} জনের মধ্যে {n}", "{n} ভোট", "র‍্যাঙ্ক {r}", "ভোটের ভিত্তিতে, শুধু মতামত।", "ভোট দিতে গ্লোবে একটি দেশে ট্যাপ করুন।", "শতাংশ = দেশের ভোট ÷ এই মাসে সাইট খোলা মানুষ।", "{c}-কে ভোট দিন", "এই মাসে আপনি {c}-কে ভোট দিয়েছেন।", "বেশি আর কম একই দেশ হতে পারে না।", "সেভ হচ্ছে…", "ধন্যবাদ! আপনার ভোট গোনা হয়েছে।", "সেভ করা যায়নি। আবার চেষ্টা করুন।", "ভোট দিতে Claude-এ সাইন ইন করতে হবে।", "গ্লোব লোড হয়নি।", "বন্ধ", "ফলাফল ভোটারদের মতামত, সরকারি পরিসংখ্যান নয়। প্রতি মাসের ১ তারিখে রিসেট হয়।", "{c}: বেশি {w} · কম {b}", "গ্লোব লোড হচ্ছে…", "ভোট বাতিল হয়েছে।", "কোন দেশে সবচেয়ে বেশি চোর?", "সবচেয়ে বেশি চোর", "কোন দেশে সবচেয়ে বেশি প্রতারণা?", "সবচেয়ে বেশি প্রতারণা", "কোথাকার মানুষ সবচেয়ে বিরক্তিকর?", "সবচেয়ে বিরক্তিকর", "কোথাকার মানুষ সবচেয়ে বন্ধুসুলভ?", "সবচেয়ে বন্ধুসুলভ", "কোথাকার মানুষ সবচেয়ে মানবিক?", "সবচেয়ে মানবিক", "খারাপ", "ভালো", "কোন দেশ সবচেয়ে বেশি নিয়ন্ত্রণমূলক?", "সবচেয়ে নিয়ন্ত্রণমূলক", "কোন দেশের খাবার সবচেয়ে ভালো?", "সেরা খাবার", "কোন দেশে মানবাধিকার সবচেয়ে কম?", "সবচেয়ে কম মানবাধিকার", "{m}-এর ফলাফল", "{m}-এর ভোট চলছে, ফলাফল আগামী মাসে।", "আপনার ভোট এই মাসের জন্য", "নোটিফিকেশন: চালু", "নোটিফিকেশন: বন্ধ", "নতুন ফলাফল এলে এখানে জানানো হবে", "{m}-এর নতুন ফলাফল এসেছে!", "এই মাসে {n} জন ভোট দিয়েছেন · {v} জন দর্শক", "শেয়ার", "লিংক কপি", "লিংক কপি হয়েছে!", "ভোট দিতে সাইন ইন করুন। একটি অ্যাকাউন্ট = প্রতি দেশে একটি ভোট।", "Google দিয়ে সাইন ইন", "আপনার ইমেইল", "সাইন-ইন লিংক ইমেইলে পাঠান", "ইমেইল দেখুন এবং সাইন ইন করতে লিংক খুলুন।", "সাইন ইন: {e}", "সাইন আউট", "এই সাইটকে সাহায্য করুন"],
+ne:["यो महिनाको समुदाय भोट। घुमाउन तान्नुहोस्, जुम गर्न पिन्च गर्नुहोस्।", "भेदभाव सबैभन्दा बढी कहाँ छ?", "कुन देशका केटीहरू सबैभन्दा राम्रा छन्?", "कुन देशका केटाहरू सबैभन्दा ह्यान्डसम छन्?", "कुन देश सबैभन्दा रूढिवादी छ?", "कहाँका मानिस सबैभन्दा नराम्रा स्वभावका छन्?", "भेदभाव", "राम्री केटी", "ह्यान्डसम केटा", "रूढिवादी", "नराम्रा मानिस", "कुन मानिसहरूप्रति?", "समग्र", "एसियाली", "कालो जाति", "पश्चिमी गोरा", "महिला", "LGBTQ", "विदेशी", "सबैभन्दा बढी भेदभाव · {g}", "सबैभन्दा कम भेदभाव · {g}", "नम्बर १ · {g}", "नम्बर २ · {g}", "सबैभन्दा बढी भेदभाव", "सबैभन्दा कम भेदभाव", "कम", "बढी", "अझै नतिजा छैन", "यो समूहमा अझै भोट छैन, समग्र देखाइँदैछ।", "{v} आगन्तुकमध्ये {p} जनाले भोट दिए।", "{p}% · {d} मध्ये {n}", "{n} भोट", "स्थान {r}", "भोटमा आधारित, केवल राय।", "भोट दिन ग्लोबमा देश ट्याप गर्नुहोस्।", "प्रतिशत = देशको भोट ÷ यो महिना साइट खोल्ने मानिस।", "{c} लाई भोट दिनुहोस्", "तपाईंले यो महिना {c} लाई भोट दिनुभयो।", "बढी र कम एउटै देश हुन सक्दैन।", "सेभ हुँदैछ…", "धन्यवाद! तपाईंको भोट गनियो।", "सेभ भएन। फेरि प्रयास गर्नुहोस्।", "भोट दिन Claude मा साइन इन गर्नुपर्छ।", "ग्लोब लोड भएन।", "बन्द", "नतिजा भोटरहरूको राय हो, आधिकारिक तथ्याङ्क होइन। हरेक महिनाको १ गते रिसेट हुन्छ।", "{c}: बढी {w} · कम {b}", "ग्लोब लोड हुँदैछ…", "भोट हटाइयो।", "कुन देशमा सबैभन्दा धेरै चोर छन्?", "सबैभन्दा धेरै चोर", "कुन देशमा सबैभन्दा धेरै ठगी छ?", "सबैभन्दा धेरै ठगी", "कहाँका मानिस सबैभन्दा झर्को लाग्दा छन्?", "सबैभन्दा झर्को", "कहाँका मानिस सबैभन्दा मिलनसार छन्?", "सबैभन्दा मिलनसार", "कहाँका मानिस सबैभन्दा मानवीय छन्?", "सबैभन्दा मानवीय", "नराम्रो", "राम्रो", "कुन देश सबैभन्दा बढी बन्देज लगाउने हो?", "सबैभन्दा बढी बन्देज", "कुन देशको खाना सबैभन्दा मीठो छ?", "सबैभन्दा मीठो खाना", "कुन देशमा मानव अधिकार सबैभन्दा कम छ?", "सबैभन्दा कम मानव अधिकार", "{m} को नतिजा", "{m} को भोटिङ खुला छ, नतिजा अर्को महिना।", "तपाईंको भोट यो महिनाको लागि हो", "सूचना: खुला", "सूचना: बन्द", "नयाँ नतिजा आएपछि यहाँ सूचना देखिन्छ", "{m} को नयाँ नतिजा आयो!", "यो महिना {n} जनाले भोट दिए · {v} आगन्तुक", "सेयर", "लिंक कपी", "लिंक कपी भयो!", "भोट दिन साइन इन गर्नुहोस्। एक खाता = प्रत्येक देशलाई एक भोट।", "Google बाट साइन इन", "तपाईंको इमेल", "साइन-इन लिंक इमेलमा पठाउनुहोस्", "इमेल हेरेर साइन इन गर्न लिंक खोल्नुहोस्।", "साइन इन: {e}", "साइन आउट", "यो साइटलाई सहयोग गर्नुहोस्"],
+ar:["تصويت المجتمع لهذا الشهر. اسحب للتدوير، واقرص للتكبير.", "أين التمييز الأسوأ؟", "أي دولة فيها أجمل البنات؟", "أي دولة فيها أوسم الشباب؟", "ما أكثر دولة محافظة؟", "أين الناس الأكثر لؤمًا؟", "التمييز", "بنات جميلات", "شباب وسيمون", "محافظة", "أناس لئام", "تجاه من؟", "إجمالي", "الآسيويون", "السود", "البيض الغربيون", "النساء", "LGBTQ", "الأجانب", "الأكثر تمييزًا · {g}", "الأقل تمييزًا · {g}", "رقم 1 · {g}", "رقم 2 · {g}", "الأكثر تمييزًا", "الأقل تمييزًا", "الأقل", "الأكثر", "لا توجد نتائج بعد", "لا أصوات لهذه الفئة بعد، يتم عرض الإجمالي.", "صوّت {p} من أصل {v} زائر.", "{p}% · {n} من {d}", "{n} صوت", "المرتبة {r}", "حسب التصويت، مجرد آراء.", "اضغط على دولة في الكرة الأرضية للتصويت.", "النسبة = أصوات الدولة ÷ عدد من فتحوا الموقع هذا الشهر.", "صوّت لـ {c}", "لقد صوّتّ لـ {c} هذا الشهر.", "لا يمكن أن تكون الأكثر والأقل نفس الدولة.", "جارٍ الحفظ…", "شكرًا! تم احتساب صوتك.", "تعذّر الحفظ. حاول مرة أخرى.", "يجب تسجيل الدخول إلى Claude للتصويت.", "تعذّر تحميل الكرة الأرضية.", "إغلاق", "النتائج آراء المصوّتين وليست إحصاءات رسمية. تُعاد في أول كل شهر.", "{c}: الأكثر {w} · الأقل {b}", "جارٍ تحميل الكرة الأرضية…", "تم إلغاء التصويت.", "أي دولة فيها أكثر لصوص؟", "أكثر لصوص", "أي دولة فيها أكثر احتيال؟", "أكثر احتيال", "أين الناس الأكثر إزعاجًا؟", "الأكثر إزعاجًا", "أين الناس الأكثر ودًّا؟", "الأكثر ودًّا", "أين الناس الأكثر إنسانية؟", "الأكثر إنسانية", "سلبي", "إيجابي", "ما أكثر دولة تقييدًا؟", "الأكثر تقييدًا", "أي دولة طعامها الأفضل؟", "أفضل طعام", "أي دولة فيها أقل حقوق إنسان؟", "أقل حقوق إنسان", "نتائج {m}", "التصويت لشهر {m} مفتوح، والنتائج الشهر القادم.", "تُحتسب أصواتك لهذا الشهر", "الإشعارات: مفعّلة", "الإشعارات: متوقفة", "يظهر تنبيه هنا عند صدور نتائج جديدة", "صدرت نتائج {m}!", "صوّت {n} شخصًا هذا الشهر · {v} زائر", "مشاركة", "نسخ الرابط", "تم نسخ الرابط!", "سجّل الدخول للتصويت. حساب واحد = صوت واحد لكل دولة.", "تسجيل الدخول عبر Google", "بريدك الإلكتروني", "أرسل لي رابط الدخول", "تحقق من بريدك وافتح الرابط لتسجيل الدخول.", "تم تسجيل الدخول: {e}", "تسجيل الخروج", "ادعم هذا الموقع"],
+es:["Votos de la comunidad este mes. Arrastra para girar, pellizca para hacer zoom.", "¿Dónde es peor la discriminación?", "¿Qué país tiene las chicas más guapas?", "¿Qué país tiene los chicos más guapos?", "¿Cuál es el país más conservador?", "¿Dónde es la gente más mala?", "Discriminación", "Chicas guapas", "Chicos guapos", "Conservador", "Gente mala", "¿Hacia quién?", "General", "Asiáticos", "Personas negras", "Blancos occidentales", "Mujeres", "LGBTQ", "Extranjeros", "Más discriminatorio · {g}", "Menos discriminatorio · {g}", "N.º 1 · {g}", "N.º 2 · {g}", "Más discriminatorio", "Menos discriminatorio", "Menos", "Más", "Aún no hay resultados", "Aún no hay votos para este grupo; se muestra el general.", "{p} de {v} visitantes votaron.", "{p}% · {n} de {d}", "{n} votos", "puesto {r}", "Basado en votos, solo opiniones.", "Toca un país en el globo para votar.", "Porcentaje = votos del país ÷ personas que abrieron el sitio este mes.", "Votar por {c}", "Este mes votaste por {c}.", "Más y menos no pueden ser el mismo país.", "Guardando…", "¡Gracias! Tu voto se ha contado.", "No se pudo guardar. Inténtalo de nuevo.", "Para votar debes iniciar sesión en Claude.", "No se pudo cargar el globo.", "Cerrar", "Los resultados reflejan lo que piensan los votantes, no estadísticas oficiales. Se reinician el día 1 de cada mes.", "{c}: más {w} · menos {b}", "Cargando el globo…", "Voto retirado.", "¿Qué país tiene más ladrones?", "Más ladrones", "¿Qué país tiene más estafas?", "Más estafas", "¿Dónde es la gente más molesta?", "Más molestos", "¿Dónde es la gente más amable?", "Más amables", "¿Dónde es la gente más humana?", "Más humanos", "Malo", "Bueno", "¿Cuál es el país más restrictivo?", "Más restrictivo", "¿Qué país tiene la mejor comida?", "Mejor comida", "¿Qué país tiene menos derechos humanos?", "Menos derechos humanos", "Resultados de {m}", "La votación de {m} está abierta; resultados el próximo mes.", "Tus votos cuentan para este mes", "Avisos: sí", "Avisos: no", "Muestra un aviso aquí cuando salgan nuevos resultados", "¡Ya están los resultados de {m}!", "{n} personas votaron este mes · {v} visitantes", "Compartir", "Copiar enlace", "¡Enlace copiado!", "Inicia sesión para votar. Una cuenta = un voto por país.", "Iniciar sesión con Google", "Tu correo", "Enviarme un enlace de acceso", "Revisa tu correo y abre el enlace para entrar.", "Sesión iniciada: {e}", "Cerrar sesión", "Apoya este sitio"],
+pt:["Votos da comunidade este mês. Arraste para girar, use dois dedos para zoom.", "Onde a discriminação é pior?", "Qual país tem as garotas mais bonitas?", "Qual país tem os caras mais bonitos?", "Qual é o país mais conservador?", "Onde as pessoas são mais maldosas?", "Discriminação", "Garotas bonitas", "Caras bonitos", "Conservador", "Pessoas maldosas", "Contra quem?", "Geral", "Asiáticos", "Negros", "Brancos ocidentais", "Mulheres", "LGBTQ", "Estrangeiros", "Mais discriminatório · {g}", "Menos discriminatório · {g}", "Nº 1 · {g}", "Nº 2 · {g}", "Mais discriminatório", "Menos discriminatório", "Menos", "Mais", "Ainda não há resultados", "Ainda não há votos para este grupo; mostrando o geral.", "{p} de {v} visitantes votaram.", "{p}% · {n} de {d}", "{n} votos", "posição {r}", "Baseado em votos, só opiniões.", "Toque em um país no globo para votar.", "Porcentagem = votos do país ÷ pessoas que abriram o site este mês.", "Votar em {c}", "Você votou em {c} este mês.", "Mais e menos não podem ser o mesmo país.", "Salvando…", "Obrigado! Seu voto foi contado.", "Não foi possível salvar. Tente de novo.", "Para votar, faça login no Claude.", "Não foi possível carregar o globo.", "Fechar", "Os resultados mostram a opinião dos votantes, não estatísticas oficiais. Zeram no dia 1 de cada mês.", "{c}: mais {w} · menos {b}", "Carregando o globo…", "Voto removido.", "Qual país tem mais ladrões?", "Mais ladrões", "Qual país tem mais golpes?", "Mais golpes", "Onde as pessoas são mais irritantes?", "Mais irritantes", "Onde as pessoas são mais simpáticas?", "Mais simpáticos", "Onde as pessoas são mais humanas?", "Mais humanos", "Ruim", "Bom", "Qual é o país mais restritivo?", "Mais restritivo", "Qual país tem a melhor comida?", "Melhor comida", "Qual país tem menos direitos humanos?", "Menos direitos humanos", "Resultados de {m}", "A votação de {m} está aberta; resultados no próximo mês.", "Seus votos contam para este mês", "Avisos: ligado", "Avisos: desligado", "Mostra um aviso aqui quando saírem novos resultados", "Saíram os resultados de {m}!", "{n} pessoas votaram este mês · {v} visitantes", "Compartilhar", "Copiar link", "Link copiado!", "Entre para votar. Uma conta = um voto por país.", "Entrar com Google", "Seu e-mail", "Enviar link de acesso por e-mail", "Verifique seu e-mail e abra o link para entrar.", "Conectado: {e}", "Sair", "Apoie este site"],
+fr:["Votes de la communauté ce mois-ci. Glissez pour tourner, pincez pour zoomer.", "Où la discrimination est-elle la pire ?", "Quel pays a les plus belles filles ?", "Quel pays a les plus beaux garçons ?", "Quel est le pays le plus conservateur ?", "Où les gens sont-ils les plus méchants ?", "Discrimination", "Belles filles", "Beaux garçons", "Conservateur", "Gens méchants", "Envers qui ?", "Global", "Asiatiques", "Noirs", "Blancs occidentaux", "Femmes", "LGBTQ", "Étrangers", "Le plus discriminant · {g}", "Le moins discriminant · {g}", "N° 1 · {g}", "N° 2 · {g}", "Le plus discriminant", "Le moins discriminant", "Moins", "Plus", "Pas encore de résultats", "Pas encore de votes pour ce groupe, affichage global.", "{p} visiteurs sur {v} ont voté.", "{p} % · {n} sur {d}", "{n} votes", "rang {r}", "Basé sur les votes, simples opinions.", "Touchez un pays sur le globe pour voter.", "Pourcentage = votes pour un pays ÷ personnes ayant ouvert le site ce mois-ci.", "Voter pour {c}", "Vous avez voté pour {c} ce mois-ci.", "Le plus et le moins ne peuvent pas être le même pays.", "Enregistrement…", "Merci ! Votre vote est compté.", "Échec de l'enregistrement. Réessayez.", "Pour voter, connectez-vous à Claude.", "Impossible de charger le globe.", "Fermer", "Les résultats reflètent l'avis des votants, pas des statistiques officielles. Remise à zéro le 1er de chaque mois.", "{c} : plus {w} · moins {b}", "Chargement du globe…", "Vote retiré.", "Quel pays a le plus de voleurs ?", "Plus de voleurs", "Quel pays a le plus d'arnaques ?", "Plus d'arnaques", "Où les gens sont-ils les plus agaçants ?", "Plus agaçants", "Où les gens sont-ils les plus aimables ?", "Plus aimables", "Où les gens sont-ils les plus humains ?", "Plus humains", "Négatif", "Positif", "Quel est le pays le plus restrictif ?", "Plus restrictif", "Quel pays a la meilleure cuisine ?", "Meilleure cuisine", "Quel pays a le moins de droits humains ?", "Moins de droits humains", "Résultats de {m}", "Le vote de {m} est ouvert, résultats le mois prochain.", "Vos votes comptent pour ce mois-ci", "Alertes : oui", "Alertes : non", "Affiche une alerte ici quand de nouveaux résultats sont publiés", "Les résultats de {m} sont là !", "{n} personnes ont voté ce mois-ci · {v} visiteurs", "Partager", "Copier le lien", "Lien copié !", "Connectez-vous pour voter. Un compte = un vote par pays.", "Se connecter avec Google", "Votre e-mail", "M'envoyer un lien de connexion", "Vérifiez vos e-mails et ouvrez le lien pour vous connecter.", "Connecté : {e}", "Se déconnecter", "Soutenir ce site"],
+de:["Community-Abstimmung diesen Monat. Ziehen zum Drehen, mit zwei Fingern zoomen.", "Wo ist die Diskriminierung am schlimmsten?", "Welches Land hat die schönsten Mädchen?", "Welches Land hat die attraktivsten Männer?", "Welches Land ist am konservativsten?", "Wo sind die Menschen am gemeinsten?", "Diskriminierung", "Schöne Mädchen", "Attraktive Männer", "Konservativ", "Gemeine Leute", "Gegenüber wem?", "Gesamt", "Asiaten", "Schwarze", "Westliche Weiße", "Frauen", "LGBTQ", "Ausländer", "Am meisten Diskriminierung · {g}", "Am wenigsten Diskriminierung · {g}", "Nr. 1 · {g}", "Nr. 2 · {g}", "Am meisten", "Am wenigsten", "Wenig", "Viel", "Noch keine Ergebnisse", "Für diese Gruppe noch keine Stimmen, Gesamtergebnis wird gezeigt.", "{p} von {v} Besuchern haben abgestimmt.", "{p} % · {n} von {d}", "{n} Stimmen", "Platz {r}", "Basiert auf Stimmen, nur Meinungen.", "Tippe auf ein Land auf dem Globus, um abzustimmen.", "Prozent = Stimmen für ein Land ÷ Personen, die die Seite diesen Monat geöffnet haben.", "Für {c} stimmen", "Du hast diesen Monat für {c} gestimmt.", "Am meisten und am wenigsten können nicht dasselbe Land sein.", "Speichern…", "Danke! Deine Stimme wurde gezählt.", "Speichern fehlgeschlagen. Bitte erneut versuchen.", "Zum Abstimmen musst du bei Claude angemeldet sein.", "Der Globus konnte nicht geladen werden.", "Schließen", "Die Ergebnisse zeigen die Meinung der Abstimmenden, keine offiziellen Statistiken. Zurückgesetzt am 1. jedes Monats.", "{c}: viel {w} · wenig {b}", "Globus wird geladen…", "Stimme zurückgezogen.", "Welches Land hat die meisten Diebe?", "Meiste Diebe", "Welches Land hat den meisten Betrug?", "Meist Betrug", "Wo sind die Menschen am nervigsten?", "Am nervigsten", "Wo sind die Menschen am freundlichsten?", "Am freundlichsten", "Wo sind die Menschen am menschlichsten?", "Am menschlichsten", "Schlecht", "Gut", "Welches Land ist am restriktivsten?", "Am restriktivsten", "Welches Land hat das beste Essen?", "Bestes Essen", "Welches Land hat die wenigsten Menschenrechte?", "Wenigste Menschenrechte", "Ergebnisse {m}", "Abstimmung für {m} läuft, Ergebnisse nächsten Monat.", "Deine Stimmen zählen für diesen Monat", "Hinweis: an", "Hinweis: aus", "Zeigt hier einen Hinweis, wenn neue Ergebnisse da sind", "Neue Ergebnisse für {m} sind da!", "{n} Personen haben diesen Monat abgestimmt · {v} Besucher", "Teilen", "Link kopieren", "Link kopiert!", "Zum Abstimmen anmelden. Ein Konto = eine Stimme pro Land.", "Mit Google anmelden", "Deine E-Mail", "Anmeldelink per E-Mail senden", "Prüfe deine E-Mails und öffne den Link zum Anmelden.", "Angemeldet: {e}", "Abmelden", "Diese Seite unterstützen"],
+it:["Voti della community questo mese. Trascina per ruotare, pizzica per zoomare.", "Dove è peggiore la discriminazione?", "Quale paese ha le ragazze più belle?", "Quale paese ha i ragazzi più belli?", "Qual è il paese più conservatore?", "Dove le persone sono più cattive?", "Discriminazione", "Ragazze belle", "Ragazzi belli", "Conservatore", "Persone cattive", "Verso chi?", "Complessivo", "Asiatici", "Persone nere", "Bianchi occidentali", "Donne", "LGBTQ", "Stranieri", "Più discriminante · {g}", "Meno discriminante · {g}", "N. 1 · {g}", "N. 2 · {g}", "Più discriminante", "Meno discriminante", "Meno", "Più", "Ancora nessun risultato", "Ancora nessun voto per questo gruppo, mostro il complessivo.", "{p} visitatori su {v} hanno votato.", "{p}% · {n} su {d}", "{n} voti", "posizione {r}", "Basato sui voti, solo opinioni.", "Tocca un paese sul globo per votare.", "Percentuale = voti per un paese ÷ persone che hanno aperto il sito questo mese.", "Vota {c}", "Questo mese hai votato {c}.", "Più e meno non possono essere lo stesso paese.", "Salvataggio…", "Grazie! Il tuo voto è stato contato.", "Impossibile salvare. Riprova.", "Per votare devi accedere a Claude.", "Impossibile caricare il globo.", "Chiudi", "I risultati riflettono l'opinione di chi vota, non statistiche ufficiali. Si azzerano il 1° di ogni mese.", "{c}: più {w} · meno {b}", "Caricamento del globo…", "Voto rimosso.", "Quale paese ha più ladri?", "Più ladri", "Quale paese ha più truffe?", "Più truffe", "Dove le persone sono più fastidiose?", "Più fastidiosi", "Dove le persone sono più cordiali?", "Più cordiali", "Dove le persone sono più umane?", "Più umani", "Negativo", "Positivo", "Qual è il paese più restrittivo?", "Più restrittivo", "Quale paese ha il cibo migliore?", "Cibo migliore", "Quale paese ha meno diritti umani?", "Meno diritti umani", "Risultati di {m}", "Votazione di {m} aperta, risultati il mese prossimo.", "I tuoi voti contano per questo mese", "Avvisi: sì", "Avvisi: no", "Mostra un avviso qui quando escono nuovi risultati", "Sono usciti i risultati di {m}!", "{n} persone hanno votato questo mese · {v} visitatori", "Condividi", "Copia link", "Link copiato!", "Accedi per votare. Un account = un voto per paese.", "Accedi con Google", "La tua email", "Inviami un link di accesso", "Controlla l'email e apri il link per accedere.", "Accesso effettuato: {e}", "Esci", "Sostieni questo sito"],
+ru:["Голоса сообщества за этот месяц. Тяните, чтобы вращать, щипок — масштаб.", "Где дискриминация хуже всего?", "В какой стране самые красивые девушки?", "В какой стране самые красивые парни?", "Какая страна самая консервативная?", "Где самые злые люди?", "Дискриминация", "Красивые девушки", "Красивые парни", "Консервативность", "Злые люди", "По отношению к кому?", "В целом", "Азиаты", "Чернокожие", "Белые с Запада", "Женщины", "ЛГБТК", "Иностранцы", "Больше всего дискриминации · {g}", "Меньше всего дискриминации · {g}", "№1 · {g}", "№2 · {g}", "Больше всего", "Меньше всего", "Меньше", "Больше", "Пока нет итогов", "Для этой группы голосов пока нет, показано общее.", "Проголосовали {p} из {v} посетителей.", "{p}% · {n} из {d}", "{n} голосов", "место {r}", "По голосам, только мнения.", "Нажмите на страну на глобусе, чтобы проголосовать.", "Процент = голоса за страну ÷ люди, открывшие сайт в этом месяце.", "Голосовать за {c}", "В этом месяце вы проголосовали за {c}.", "«Больше» и «меньше» не могут быть одной страной.", "Сохранение…", "Спасибо! Ваш голос учтён.", "Не удалось сохранить. Попробуйте снова.", "Чтобы голосовать, войдите в Claude.", "Не удалось загрузить глобус.", "Закрыть", "Результаты — мнение голосующих, а не официальная статистика. Сбрасываются 1-го числа каждого месяца.", "{c}: больше {w} · меньше {b}", "Загрузка глобуса…", "Голос отменён.", "В какой стране больше всего воров?", "Больше всего воров", "В какой стране больше всего мошенничества?", "Больше всего мошенничества", "Где самые раздражающие люди?", "Самые раздражающие", "Где самые дружелюбные люди?", "Самые дружелюбные", "Где самые человечные люди?", "Самые человечные", "Плохое", "Хорошее", "Какая страна самая ограничивающая?", "Больше всего ограничений", "В какой стране самая вкусная еда?", "Лучшая еда", "В какой стране меньше всего прав человека?", "Меньше всего прав человека", "Итоги: {m}", "Голосование за {m} открыто, итоги в следующем месяце.", "Ваши голоса идут в этот месяц", "Уведомления: вкл", "Уведомления: выкл", "Покажет уведомление здесь, когда выйдут новые итоги", "Вышли итоги за {m}!", "В этом месяце проголосовали: {n} · посетителей: {v}", "Поделиться", "Копировать ссылку", "Ссылка скопирована!", "Войдите, чтобы голосовать. Один аккаунт = один голос за страну.", "Войти через Google", "Ваш email", "Прислать ссылку для входа", "Проверьте почту и откройте ссылку для входа.", "Вы вошли: {e}", "Выйти", "Поддержать сайт"],
+uk:["Голоси спільноти цього місяця. Тягніть, щоб обертати, щипок — масштаб.", "Де дискримінація найгірша?", "У якій країні найгарніші дівчата?", "У якій країні найгарніші хлопці?", "Яка країна найконсервативніша?", "Де найзліші люди?", "Дискримінація", "Гарні дівчата", "Гарні хлопці", "Консервативність", "Злі люди", "Щодо кого?", "Загалом", "Азійці", "Темношкірі", "Білі із Заходу", "Жінки", "ЛГБТК", "Іноземці", "Найбільше дискримінації · {g}", "Найменше дискримінації · {g}", "№1 · {g}", "№2 · {g}", "Найбільше", "Найменше", "Менше", "Більше", "Поки немає підсумків", "Для цієї групи ще немає голосів, показано загальне.", "Проголосували {p} з {v} відвідувачів.", "{p}% · {n} з {d}", "{n} голосів", "місце {r}", "За голосами, лише думки.", "Торкніться країни на глобусі, щоб проголосувати.", "Відсоток = голоси за країну ÷ люди, які відкрили сайт цього місяця.", "Голосувати за {c}", "Цього місяця ви проголосували за {c}.", "«Більше» і «менше» не можуть бути однією країною.", "Збереження…", "Дякуємо! Ваш голос враховано.", "Не вдалося зберегти. Спробуйте ще раз.", "Щоб голосувати, увійдіть у Claude.", "Не вдалося завантажити глобус.", "Закрити", "Результати — думка тих, хто голосував, а не офіційна статистика. Скидаються 1-го числа щомісяця.", "{c}: більше {w} · менше {b}", "Завантаження глобуса…", "Голос скасовано.", "У якій країні найбільше злодіїв?", "Найбільше злодіїв", "У якій країні найбільше шахрайства?", "Найбільше шахрайства", "Де найдратівливіші люди?", "Найдратівливіші", "Де найдружніші люди?", "Найдружніші", "Де найлюдяніші люди?", "Найлюдяніші", "Погане", "Добре", "Яка країна найбільш обмежувальна?", "Найбільше обмежень", "У якій країні найсмачніша їжа?", "Найкраща їжа", "У якій країні найменше прав людини?", "Найменше прав людини", "Підсумки: {m}", "Голосування за {m} відкрите, підсумки наступного місяця.", "Ваші голоси йдуть у цей місяць", "Сповіщення: увімк", "Сповіщення: вимк", "Покаже сповіщення тут, коли вийдуть нові підсумки", "Вийшли підсумки за {m}!", "Цього місяця проголосували: {n} · відвідувачів: {v}", "Поділитися", "Копіювати посилання", "Посилання скопійовано!", "Увійдіть, щоб голосувати. Один акаунт = один голос за країну.", "Увійти через Google", "Ваш email", "Надіслати посилання для входу", "Перевірте пошту й відкрийте посилання для входу.", "Ви увійшли: {e}", "Вийти", "Підтримати сайт"],
+tr:["Bu ayın topluluk oyları. Döndürmek için sürükle, yakınlaştırmak için iki parmak kullan.", "Ayrımcılık en çok nerede?", "En güzel kızlar hangi ülkede?", "En yakışıklı erkekler hangi ülkede?", "En muhafazakâr ülke hangisi?", "İnsanlar en kaba nerede?", "Ayrımcılık", "Güzel kızlar", "Yakışıklı erkekler", "Muhafazakâr", "Kaba insanlar", "Kimlere karşı?", "Genel", "Asyalılar", "Siyahlar", "Batılı beyazlar", "Kadınlar", "LGBTQ", "Yabancılar", "En çok ayrımcılık · {g}", "En az ayrımcılık · {g}", "1. · {g}", "2. · {g}", "En çok ayrımcılık", "En az ayrımcılık", "Az", "Çok", "Henüz sonuç yok", "Bu grup için henüz oy yok, genel sonuç gösteriliyor.", "{v} ziyaretçiden {p} kişi oy verdi.", "%{p} · {d} kişiden {n}", "{n} oy", "{r}. sıra", "Oylara dayalı, sadece görüş.", "Oy vermek için küre üzerindeki bir ülkeye dokun.", "Yüzde = ülkenin oyları ÷ bu ay siteyi açan kişi sayısı.", "{c} için oy ver", "Bu ay {c} için oy verdin.", "En çok ve en az aynı ülke olamaz.", "Kaydediliyor…", "Teşekkürler! Oyun sayıldı.", "Kaydedilemedi. Tekrar dene.", "Oy vermek için Claude'a giriş yapmalısın.", "Küre yüklenemedi.", "Kapat", "Sonuçlar oy verenlerin görüşüdür, resmî istatistik değildir. Her ayın 1'inde sıfırlanır.", "{c}: çok {w} · az {b}", "Küre yükleniyor…", "Oy geri alındı.", "En çok hırsız hangi ülkede?", "En çok hırsız", "En çok dolandırıcılık hangi ülkede?", "En çok dolandırıcılık", "İnsanlar en sinir bozucu nerede?", "En sinir bozucu", "İnsanlar en cana yakın nerede?", "En cana yakın", "İnsanlar en insancıl nerede?", "En insancıl", "Kötü", "İyi", "En kısıtlayıcı ülke hangisi?", "En kısıtlayıcı", "En iyi yemekler hangi ülkede?", "En iyi yemek", "İnsan hakları en az hangi ülkede?", "En az insan hakkı", "{m} sonuçları", "{m} oylaması açık, sonuçlar gelecek ay.", "Oyların bu ay için sayılır", "Bildirim: açık", "Bildirim: kapalı", "Yeni sonuçlar çıkınca burada bildirim gösterir", "{m} sonuçları çıktı!", "Bu ay {n} kişi oy verdi · {v} ziyaretçi", "Paylaş", "Bağlantıyı kopyala", "Bağlantı kopyalandı!", "Oy vermek için giriş yap. Bir hesap = ülke başına bir oy.", "Google ile giriş yap", "E-postan", "Giriş bağlantısı gönder", "E-postanı kontrol et ve giriş için bağlantıyı aç.", "Giriş yapıldı: {e}", "Çıkış yap", "Bu siteyi destekle"]
+};
+const T={};for(const k in L){T[k]={};KEYS.forEach((key,i)=>T[k][key]=L[k][i]??L.en[i])}
+let lang="";try{lang=localStorage.getItem("dm-lang")||""}catch(e){}
+if(!T[lang]){const nl=(navigator.languages||[navigator.language||"en"]).map(x=>String(x));lang="en";for(const x of nl){if(/^zh-(TW|HK|Hant)/i.test(x)){lang="zh-TW";break}const b=x.split("-")[0].toLowerCase();if(b==="fil"){lang="tl";break}if(T[b]){lang=b;break}}}
+let cat="all",sub="all";
+const t=k=>{const s=(T[lang]||T.en)[k]??T.en[k]??k;const a=ARGS[k];return a?(...v)=>s.replace(/\{(\w)\}/g,(m,x)=>v[a.indexOf(x)]):s};
+const $=id=>document.getElementById(id);
+{const g=document.getElementById("gmsg");if(g)g.textContent=t("loading")}
+let feats=[],nameOf={},codes=[];
+const AL={"Dem. Rep. Congo":"CD","Congo":"CG","Central African Rep.":"CF","S. Sudan":"SS","Bosnia and Herz.":"BA","Czech Rep.":"CZ","Dominican Rep.":"DO","Eq. Guinea":"GQ","Lao PDR":"LA","Korea":"KR","Dem. Rep. Korea":"KP","Solomon Is.":"SB","Falkland Is.":"FK","Fr. S. Antarctic Lands":"TF","W. Sahara":"EH","Côte d'Ivoire":"CI","Macedonia":"MK","Timor-Leste":"TL","Kosovo":"XK","United States":"US","Russia":"RU","Myanmar":"MM","Swaziland":"SZ","Cape Verde":"CV","Palestine":"PS","Vietnam":"VN","Syria":"SY","Iran":"IR","Tanzania":"TZ","Bolivia":"BO","Venezuela":"VE","Moldova":"MD","Brunei":"BN","Taiwan":"TW","Bahamas":"BS","The Bahamas":"BS","Gambia":"GM","Guinea-Bissau":"GW","Turkey":"TR","Serbia":"RS","Puerto Rico":"PR","New Caledonia":"NC","Greenland":"GL","Laos":"LA","North Korea":"KP","South Korea":"KR"};
+const norm=x=>String(x).toLowerCase().replace(/\(.*?\)/g,"").normalize("NFD").replace(/[^a-z]/g,"");
+let DN={};const dn=l=>{if(!(l in DN)){try{DN[l]=new Intl.DisplayNames([l==="zh"?"zh-Hans":l==="zh-TW"?"zh-Hant":l],{type:"region"})}catch(e){DN[l]=null}}return DN[l]};dn("en");
+function isoMap(){const m={};if(!DN.en)return m;const A="ABCDEFGHIJKLMNOPQRSTUVWXYZ";for(const a of A)for(const b of A){const c=a+b;try{const n=DN.en.of(c);if(n&&n!==c&&!m[norm(n)]&&!/^[XZQ]|^(UK|EU|UN)$/.test(c))m[norm(n)]=c}catch(e){}}return m}
+const isIso=id=>/^[A-Z]{2}$/.test(id);
+const nm=id=>{const d=lang!=="en"&&isIso(id)?dn(lang):null;if(d){try{const n=d.of(id);if(n&&n!==id)return n}catch(e){}}return nameOf[id]||id};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mk=d=>d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0");
+const month=()=>mk(new Date());const prevMonth=()=>{const d=new Date();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()-1);return mk(d)};
+const mName=m=>{const [y,mo]=m.split("-").map(Number);try{return new Intl.DateTimeFormat(lang==="zh"?"zh-Hans":lang==="zh-TW"?"zh-Hant":lang,{year:"numeric",month:"long",timeZone:"UTC"}).format(new Date(Date.UTC(y,mo-1,1)))}catch(e){return m}};
+const TK=[...GR,...FUN];
+let tallies={},counts={vPrev:0,visPrev:0,vCur:0,visCur:0},mine=new Set(),user=null,isVoter=false,db=null,auth=null,dbTried=false;
+const arr=x=>Array.isArray(x)?x:(x?[x]:[]);
+function tally(){
+ const r={};[...CATS,...FUN].forEach(c=>r[c]={w:{},b:{}});
+ for(const tp of TK){const d=tallies[tp]||{};for(const f in d){const n=Number(d[f])||0;if(n<=0)continue;const k=f.slice(0,1),c=f.slice(2);if(!nameOf[c]||(k!=="w"&&k!=="b"))continue;r[tp][k][c]=n}}
+ for(const k of ["w","b"])for(const g of GR)for(const c in r[g][k])r.all[k][c]=(r.all[k][c]||0)+r[g][k][c]/GR.length;
+ return{r,people:counts.vPrev};
+}
+const top=o=>{let k=null,n=0;for(const c in o)if(o[c]>n){n=o[c];k=c}return[k,n]};
+
+let score={},picked=null,last_r=null,DEN=1,busy=false,msg="";
+const P=n=>Math.round(n*100/DEN);const F=n=>Number.isInteger(n)?t("pctOf")(P(n),n,DEN):P(n)+"%";
+const myV=()=>{const v={};for(const x of mine){const [tp,k,c]=x.split("|");v[tp]=v[tp]||{w:[],b:[]};v[tp][k].push(c)}return v};
+const flag=id=>/^[A-Z]{2}$/.test(id)?String.fromCodePoint(...[...id].map(c=>127397+c.charCodeAt(0))):"🏳️";
+const topicOf=()=>FUN.includes(cat)?cat:"discr";
+function renderInfo(){
+ const el=$("info");if(!picked||!last_r){el.hidden=true;$("hint").hidden=false;return}
+ const r=last_r,id=picked,n=(o)=>o[id]||0;
+ const rankOf=c=>{const v=n(r[c].w);if(!v)return"";const k=Object.values(r[c].w).filter(x=>x>v).length+1;return" · "+t("rank")(k)};
+ el.hidden=false;$("hint").hidden=true;
+ const tp=topicOf(),mv=myV(),off=!user||busy;
+ let body="";
+ if(tp==="discr"){
+  body=`<p class="msg">${esc(t("resOf")(mName(prevMonth())))} · ${esc(t("voteNow"))}</p><h4>${esc(t("forWho"))}</h4><ul>${CATS.map(c=>{const m=mv[c]||{},hw=arr(m.w).includes(id),hb=arr(m.b).includes(id);
+   const btn=k=>{const on=k==="w"?hw:hb;return `<button type="button" class="${k}" data-vote="${c}|${k}" aria-pressed="${on}"${off||(k==="w"?hb:hw)?" disabled":""}>${on?"✓ ":""}${esc(t(k==="w"?"pickW":"pickB"))}</button>`};
+   return `<li class="g"><div class="gl"><span>${esc(t(c))}</span><span><span class="r">${P(n(r[c].w))}%</span> · <span class="bl">${P(n(r[c].b))}%</span></span></div>${c==="all"?"":`<div class="vb">${btn("w")}${btn("b")}</div>`}</li>`}).join("")}</ul>`;
+ }else{
+  const m=mv[tp]||{};
+  body=`<p class="msg">${esc(t("resOf")(mName(prevMonth())))} · ${esc(t("voteNow"))}</p><p class="stat">${P(n(r[tp].w))}%</p><div class="n">${esc(t(tp))} · ${esc(t("votes")(n(r[tp].w))+rankOf(tp))}</div>
+  <button type="button" class="big${arr(m.w).includes(id)?" on":""}" data-vote="${tp}|w" aria-pressed="${arr(m.w).includes(id)}"${off?" disabled":""}>${arr(m.w).includes(id)?"✓ "+esc(t("youVoted")(nm(id))):esc(t("voteFor")(nm(id)))}</button>`;
+ }
+ el.innerHTML=`<div class="hd"><span class="fl">${flag(id)}</span><h3>${esc(nm(id))}</h3><button type="button" id="infoX" aria-label="${esc(t("close"))}">✕</button></div>${body}<p class="msg" id="imsg">${esc(msg||(!user?t("needSign"):""))}</p>`;
+ $("infoX").onclick=()=>{picked=null;renderInfo();if(gPaths)gPaths.classed("on",false)};
+}
+function render(){
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-t]").forEach(e=>{const v=t(e.dataset.t);if(typeof v==="string")e.textContent=v});
+ document.documentElement.dir=RTL.includes(lang)?"rtl":"ltr";
+ const topic=FUN.includes(cat)?cat:"discr";
+ $("htitle").textContent=t("t_"+topic);
+ if($("lang").value!==lang)$("lang").value=lang;
+ const tb=c=>`<button type="button" data-c="${c}" class="${POS.includes(c)?"pos":"neg"}" aria-pressed="${c===topic}">${esc(t(c))}</button>`;
+ $("tops").innerHTML=`<div class="trow"><span class="tl">${esc(t("negL"))}</span><div class="tw">${["discr",...NEGF].map(tb).join("")}</div></div><div class="trow"><span class="tl">${esc(t("posL"))}</span><div class="tw">${POS.map(tb).join("")}</div></div>`;
+ document.body.style.setProperty("--tc",tcol(topic));document.body.style.setProperty("--tci",POS.includes(topic)?"#1a0610":"#fff");
+ $("subWrap").hidden=topic!=="discr";$("subL").textContent=t("forWho");
+ $("chips").innerHTML=CATS.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===cat}">${esc(t(c))}</button>`).join("");
+ const RM=prevMonth(),{r,people}=tally();last_r=r;
+ DEN=Math.max(counts.visPrev,people,1);
+ $("period").textContent=t("resOf")(mName(RM))+" · "+t("openNow")(mName(month()));
+ renderBell(people);
+ $("part").textContent=t("part")(counts.vCur,Math.max(counts.visCur,counts.vCur));
+ renderAuth();if(SUPPORT_URL&&/^https:\/\//.test(SUPPORT_URL)){const sl=$("supportL");sl.href=SUPPORT_URL;sl.textContent=t("support");sl.hidden=false}
+ $("shareH").textContent=t("share");$("copyB").textContent=t("copy");
+ renderInfo();
+ const funC=FUN.includes(cat);$("legend").style.visibility=funC?"hidden":"visible";
+ if(funC){
+  const rk=Object.entries(r[cat].w).sort((a,b)=>b[1]-a[1]);
+  $("wLabel").textContent=t("no1")(t(cat));$("bLabel").textContent=t("no2")(t(cat));
+  $("wName").textContent=rk[0]?nm(rk[0][0]):t("none");$("wN").textContent=rk[0]?F(rk[0][1]):"";
+  $("bName").textContent=rk[1]?nm(rk[1][0]):"—";document.querySelector(".card.b").hidden=!rk[1];$("bN").textContent=rk[1]?F(rk[1][1]):"";
+  $("note").textContent=t("funNote")+" "+t("visitors")(people,DEN);
+  score={_fun:1,_max:rk[0]?rk[0][1]:1};for(const [c,n] of rk)score[c]={s:n,w:n,b:0};
+  paint();renderRows();return;
+ }
+ document.querySelector(".card.b").hidden=false;
+ let use=cat,note="";
+ const has=c=>Object.keys(r[c].w).length+Object.keys(r[c].b).length>0;
+ const g=r[use];
+ const [wk,wn]=top(g.w),[bk,bn]=top(g.b);
+ $("wLabel").textContent=t("worstFor")(t(cat));$("bLabel").textContent=t("bestFor")(t(cat));
+ $("wName").textContent=wk?nm(wk):t("none");$("wN").textContent=wk?F(wn):"";
+ $("bName").textContent=bk?nm(bk):t("none");$("bN").textContent=bk?F(bn):"";
+ $("note").textContent=(note?note+" ":"")+t("visitors")(people,DEN);
+ score={};let max=1;
+ for(const c of codes){const s=(g.w[c]||0)-(g.b[c]||0);if(s){score[c]={s,w:g.w[c]||0,b:g.b[c]||0};max=Math.max(max,Math.abs(s))}}
+ score._max=max;
+ paint();renderRows();
+}
+
+/* globe */
+let zoom,zk=1,base=200,svg,proj,path,rot=[-100,-15],gPaths,sphere,grat,drag=false,last=Date.now();
+function color(id){
+ const s=score[id];if(!s)return"var(--land)";
+ if(score._fun)return d3.interpolateRgb("#33415c",tcol(cat))(.35+.65*s.s/score._max);
+ const k=.35+.65*Math.abs(s.s)/score._max;
+ return d3.interpolateRgb("#33415c",s.s>0?"#ff4d5e":"#4da3ff")(k);
+}
+function paint(){if(gPaths)gPaths.attr("fill",d=>color(d.properties.id))}
+function size(){
+ const el=$("globe"),w=el.clientWidth||400;
+ base=w/2-6;proj=d3.geoOrthographic().scale(base*zk).translate([w/2,w/2]).clipAngle(90).rotate(rot);
+ path=d3.geoPath(proj);svg.attr("viewBox",`0 0 ${w} ${w}`);draw();
+}
+function draw(){if(!sphere)return;proj.rotate(rot);sphere.attr("d",path);grat.attr("d",path);gPaths.attr("d",path)}
+function initGlobe(){
+ svg=d3.select("#globe");$("gmsg").remove();
+ svg.append("defs").html('<radialGradient id="sg" cx="40%" cy="35%"><stop offset="0" stop-color="#16305c"/><stop offset="1" stop-color="#070f22"/></radialGradient>');
+ sphere=svg.append("path").datum({type:"Sphere"}).attr("fill","url(#sg)").attr("stroke","#2a4a80");
+ grat=svg.append("path").datum(d3.geoGraticule10()).attr("fill","none").attr("stroke","#ffffff14");
+ gPaths=svg.append("g").selectAll("path").data(feats).join("path").attr("class","c");
+ const tip=$("tip");
+ gPaths.on("pointermove",(e,d)=>{const s=score[d.properties.id]||{w:0,b:0};const b=$("globeBox").getBoundingClientRect();
+   tip.textContent=score._fun?nm(d.properties.id)+": "+P(s.w)+"%":t("clicked")(nm(d.properties.id),P(s.w)+"%",P(s.b)+"%");tip.style.display="block";
+   tip.style.left=Math.min(e.clientX-b.left+12,b.width-tip.offsetWidth)+"px";tip.style.top=(e.clientY-b.top+12)+"px"})
+  .on("pointerleave",()=>tip.style.display="none")
+  .on("click",(e,d)=>{picked=d.properties.id;gPaths.classed("on",x=>x.properties.id===picked);renderInfo();tip.style.display="none";
+   if(innerWidth<=820)$("info").scrollIntoView({behavior:"smooth",block:"nearest"})});
+ let px=0,py=0;
+ zoom=d3.zoom().scaleExtent([1,10]).on("start",()=>{drag=true}).on("zoom",e=>{const tr=e.transform;
+  if(Math.abs(tr.k-zk)<1e-6){const k=75/proj.scale();rot=[rot[0]+(tr.x-px)*k,Math.max(-85,Math.min(85,rot[1]-(tr.y-py)*k))]}
+  else{zk=tr.k;proj.scale(base*zk)}
+  px=tr.x;py=tr.y;draw()}).on("end",()=>{drag=false;last=Date.now()});
+ svg.call(zoom).on("dblclick.zoom",null);
+ const zb=(f)=>svg.transition().duration(300).call(zoom.scaleBy,f);
+ $("zin").onclick=()=>zb(1.6);$("zout").onclick=()=>zb(1/1.6);
+ $("zreset").onclick=()=>svg.transition().duration(300).call(zoom.transform,d3.zoomIdentity);
+ const ro=new ResizeObserver(size);ro.observe($("globe"));size();paint();
+ const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(!still)d3.timer(()=>{if(!drag&&zk<1.05&&Date.now()-last>1500){rot[0]+=.15;draw()}});
+}
+
+const load=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e);setTimeout(no,15000)});
+function decodeEC(j){const sc=j.UTF8Scale||1024;const dp=(c,o)=>{const r=[];let px=o[0],py=o[1];for(let i=0;i<c.length;i+=2){let x=c.charCodeAt(i)-64,y=c.charCodeAt(i+1)-64;x=(x>>1)^(-(x&1));y=(y>>1)^(-(y&1));x+=px;y+=py;px=x;py=y;r.push([x/sc,y/sc])}return r};
+ j.features.forEach(f=>{const g=f.geometry,o=g.encodeOffsets;if(!o)return;if(g.type==="Polygon")g.coordinates=g.coordinates.map((c,i)=>typeof c==="string"?dp(c,o[i]):c);else g.coordinates=g.coordinates.map((p,i)=>p.map((c,k)=>typeof c==="string"?dp(c,o[i][k]):c))});return j}
+async function getGeo(){
+ let ec=null;window.echarts={registerMap:(n,g)=>{ec=g}};
+ for(const u of["https://cdn.jsdelivr.net/npm/echarts@4.9.0/map/js/world.js","https://unpkg.com/echarts@4.9.0/map/js/world.js"]){try{await load(u);if(ec)break}catch(e){}}
+ if(!ec){const A=["https://unpkg.com/@amcharts/amcharts4-geodata@4.1.30/dist/script/worldLow.js","https://cdn.jsdelivr.net/npm/@amcharts/amcharts4-geodata@4.1.30/dist/script/worldLow.js"];  for(const u of A){try{await load(u);if(window.am4geodata_worldLow)return window.am4geodata_worldLow.features.filter(f=>f.properties.id!=="AQ")}catch(e){}} return[]}
+ decodeEC(ec);const im=isoMap();const seen={};
+ return ec.features.filter(f=>f.properties.name!=="Antarctica").map(f=>{const n=f.properties.name;let id=AL[n]||im[norm(n)]||n;if(seen[id])id=n;seen[id]=1;return{type:"Feature",geometry:f.geometry,properties:{id,name:n}}});
+}
+function fixWinding(f){if(d3.geoArea(f)>2*Math.PI){const g=f.geometry;if(g.type==="Polygon")g.coordinates.forEach(r=>r.reverse());else g.coordinates.forEach(p=>p.forEach(r=>r.reverse()))}}
+(async()=>{
+ try{
+  if(!window.d3){for(const u of["https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js","https://unpkg.com/d3@7.9.0/dist/d3.min.js"]){try{await load(u);if(window.d3)break}catch(e){}}}
+  if(!window.d3)throw 0;
+  feats=await getGeo();if(!feats.length)throw 0;
+  feats.forEach(fixWinding);
+  nameOf={};feats.forEach(f=>nameOf[f.properties.id]=f.properties.name);
+  codes=Object.keys(nameOf).sort((a,b)=>nameOf[a].localeCompare(nameOf[b]));
+  initGlobe();render();
+ }catch(e){$("gmsg").textContent=t("globeErr")}
+})();
+/* voting */
+function renderRows(){renderInfo()}
+async function vote(c,k){
+ if(busy||!picked)return;
+ if(!user){msg=t("needSign");renderInfo();$("auth").scrollIntoView({behavior:"smooth",block:"center"});return}
+ if(!isIso(picked)){msg=t("err");renderInfo();return}
+ const o=k==="w"?"b":"w";if(mine.has(c+"|"+o+"|"+picked)){msg=t("same");renderInfo();return}
+ const cur=month(),uid=user.uid,key=c+"|"+k+"|"+picked,had=mine.has(key);
+ const f=k+"_"+picked,bid=cur+"_"+c+"_"+k+"_"+picked+"_"+uid,tid=cur+"_"+c;
+ busy=true;msg=t("saving");renderInfo();
+ try{
+  const b=writeBatch(db);
+  if(had){b.delete(doc(db,"ballots",bid));b.set(doc(db,"tallies",tid),{[f]:increment(-1)},{merge:true})}
+  else{b.set(doc(db,"ballots",bid),{uid,m:cur,t:c,k,c:picked});b.set(doc(db,"tallies",tid),{[f]:increment(1)},{merge:true});if(!isVoter)b.set(doc(db,"voters",cur+"_"+uid),{m:cur})}
+  await b.commit();
+  if(had)mine.delete(key);else{mine.add(key);if(!isVoter){isVoter=true;counts.vCur++}}
+  msg=had?t("removed"):t("sent");
+ }catch(e){console.error(e);msg=t("err")}
+ busy=false;render();
+}
+let notify=false,seen="";try{notify=localStorage.getItem("dm-notify")==="1";seen=localStorage.getItem("dm-seen")||""}catch(e){}
+let bannerDone=false;
+function renderBell(people){
+ const b=$("bell");b.setAttribute("aria-pressed",String(notify));b.textContent=notify?t("bellOn"):t("bellOff");b.title=t("bellNote");
+ const pm=prevMonth();
+ if(notify&&!bannerDone&&seen!==pm&&people>0){$("bannerT").textContent=t("newRes")(mName(pm));$("banner").hidden=false}else if(!notify)$("banner").hidden=true;
+}
+$("bell").addEventListener("click",()=>{notify=!notify;try{localStorage.setItem("dm-notify",notify?"1":"0")}catch(e){};if(notify){seen=prevMonth();try{localStorage.setItem("dm-seen",seen)}catch(e){}}render()});
+$("bannerX").addEventListener("click",()=>{bannerDone=true;$("banner").hidden=true;seen=prevMonth();try{localStorage.setItem("dm-seen",seen)}catch(e){}});
+{const U=(SITE_URL&&!SITE_URL.includes("YOUR-PROJECT-ID"))?SITE_URL:location.origin+location.pathname;const e=encodeURIComponent;
+ const tx=()=>"World Through Our Eyes · "+t("t_discr");
+ const L2=[["Facebook",u=>"https://www.facebook.com/sharer/sharer.php?u="+e(u)],["X",u=>"https://twitter.com/intent/tweet?url="+e(u)+"&text="+e(tx())],["LINE",u=>"https://social-plugins.line.me/lineit/share?url="+e(u)],["WhatsApp",u=>"https://wa.me/?text="+e(tx()+" "+u)],["Telegram",u=>"https://t.me/share/url?url="+e(u)+"&text="+e(tx())],["Reddit",u=>"https://www.reddit.com/submit?url="+e(u)+"&title="+e(tx())]];
+ $("shareL").innerHTML=L2.map(([n,f])=>`<a href="${f(U)}" target="_blank" rel="noopener">${n}</a>`).join("")+'<button type="button" id="copyB">Copy link</button>';
+ $("url").textContent=U;
+ $("copyB").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(U);$("copyB").textContent=t("copied")}catch(_){$("copyB").textContent=U}});
+}
+$("info").addEventListener("click",e=>{const b=e.target.closest("[data-vote]");if(!b||b.disabled)return;const [c,k]=b.dataset.vote.split("|");vote(c,k)});
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(b){cat=sub=b.dataset.c;msg="";render()}});
+$("tops").addEventListener("click",e=>{const b=e.target.closest("button");if(b){cat=b.dataset.c==="discr"?sub:b.dataset.c;msg="";render()}});
+$("lang").innerHTML=LANGS.map(([c,n])=>`<option value="${c}">${n}</option>`).join("");$("lang").value=lang;
+$("lang").addEventListener("change",()=>{lang=$("lang").value;try{localStorage.setItem("dm-lang",lang)}catch(e){};msg="";render()});
+
+/* auth */
+let emailPending=false,authMsg="";
+function renderAuth(){
+ const el=$("auth");if(!el)return;
+ if(!auth){el.innerHTML=`<p>Setup needed: Firebase config is missing</p>`;return}
+ if(user){el.innerHTML=`<p>${esc(t("signedAs")(user.email||""))}</p><button type="button" id="soB">${esc(t("signOut"))}</button>`;return}
+ el.innerHTML=`<p>${esc(authMsg||t("needSign"))}</p><button type="button" class="gbtn" id="gB">${esc(t("signG"))}</button><input id="emI" type="email" autocomplete="email" placeholder="${esc(t("emailPh"))}"><button type="button" id="emB">${esc(t("sendLink"))}</button>`;
+}
+$("auth").addEventListener("click",async e=>{
+ const id=e.target.id;
+ try{
+  if(id==="gB"){const p=new GoogleAuthProvider();try{await signInWithPopup(auth,p)}catch(err){if(String(err.code).includes("popup"))await signInWithRedirect(auth,p);else throw err}}
+  if(id==="soB"){await signOut(auth)}
+  if(id==="emB"){const em=($("emI").value||"").trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return;
+   if(emailPending){await signInWithEmailLink(auth,em,location.href);history.replaceState(null,"",location.pathname);emailPending=false;authMsg=""}
+   else{await sendSignInLinkToEmail(auth,em,{url:location.origin+location.pathname,handleCodeInApp:true});try{localStorage.setItem("wtoe-email",em)}catch(_){};authMsg=t("linkSent");renderAuth()}}
+ }catch(err){console.error(err);authMsg=t("err");renderAuth()}
+});
+async function cnt(col,m){try{const s=await getCountFromServer(query(collection(db,col),where("m","==",m)));return s.data().count}catch(e){console.error(e);return 0}}
+async function loadResults(){
+ const pm=prevMonth(),ck="wtoe-res-"+pm;let c=null;
+ try{c=JSON.parse(localStorage.getItem(ck)||"null")}catch(_){}
+ if(!c){
+  const snaps=await Promise.all(TK.map(tp=>getDoc(doc(db,"tallies",pm+"_"+tp)).catch(()=>null)));
+  const tl={};TK.forEach((tp,i)=>{const s=snaps[i];tl[tp]=s&&s.exists()?s.data():{}});
+  c={tl,v:await cnt("voters",pm),vis:await cnt("visits",pm)};
+  try{localStorage.setItem(ck,JSON.stringify(c))}catch(_){}
+ }
+ tallies=c.tl;counts.vPrev=c.v;counts.visPrev=c.vis;render();
+}
+async function loadLive(){counts.vCur=await cnt("voters",month());counts.visCur=await cnt("visits",month());render()}
+async function onUser(u){
+ user=u&&u.emailVerified?u:null;mine=new Set();isVoter=false;
+ if(user){
+  const cur=month(),uid=user.uid;
+  try{
+   const qs=await getDocs(query(collection(db,"ballots"),where("uid","==",uid),where("m","==",cur)));
+   qs.forEach(d=>{const x=d.data();mine.add(x.t+"|"+x.k+"|"+x.c)});
+   isVoter=(await getDoc(doc(db,"voters",cur+"_"+uid))).exists();
+   const vr=doc(db,"visits",cur+"_"+uid);if(!(await getDoc(vr)).exists())await setDoc(vr,{m:cur});
+  }catch(e){console.error(e)}
+  loadLive();
+ }
+ render();
+}
+render();
+(async()=>{
+ if(!FIREBASE_CONFIG||!FIREBASE_CONFIG.apiKey||String(FIREBASE_CONFIG.apiKey).includes("PASTE")){render();return}
+ try{
+  const app=initializeApp(FIREBASE_CONFIG);auth=getAuth(app);db=getFirestore(app);dbTried=true;
+  auth.languageCode=lang;
+  getRedirectResult(auth).catch(()=>{});
+  if(isSignInWithEmailLink(auth,location.href)){
+   let em="";try{em=localStorage.getItem("wtoe-email")||""}catch(_){}
+   if(em){try{await signInWithEmailLink(auth,em,location.href);history.replaceState(null,"",location.pathname)}catch(e){console.error(e)}}
+   else{emailPending=true;authMsg=t("emailPh")}
+  }
+  onAuthStateChanged(auth,onUser);
+  loadResults();loadLive();
+ }catch(e){console.error(e);render()}
+})();
+}
+</script>
+</body>
+</html>
